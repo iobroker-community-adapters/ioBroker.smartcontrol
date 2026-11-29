@@ -89,7 +89,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (copilot) Adapter requires admin >= 7.7.22 now
 - (copilot) Adapter requires js-controller >= 6.0.11 now
 - (copilot) Adapter requires admin >= 7.6.17 now
-- (bluefox) Updated dependencies (adapter-core, release-script, testing) and repository checker fixes
+- (bluefox) Updated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes
 - (bluefox) `npm run test:js` works again and unit tests run in CI via `test:unit`
 
 ### 2.0.1 (2023-09-07)

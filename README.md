@@ -88,6 +88,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (crunchip77) Boolean comparison values: accept 1/0/on/off; clearer error if the value column is empty (fixes #170)
 - (crunchip77) Honour "Do not verify" for target off on timer timeout; URL targets (always do-not-verify) now call the off URL on every motion timeout (fixes #7)
 - (crunchip77) Motion off-timer once per zone, restart on last PIR (fixes #147)
+- (crunchip77) Time triggers at 00:00 fire before midnight re-schedule (fixes #8)
 - (copilot) Adapter requires node.js >= 22.19.0 now
 - (copilot) Adapter requires node.js >= 22 now
 - (iobroker-bot) Adapter requires node.js >= 20 now.

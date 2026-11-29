@@ -179,9 +179,9 @@ function applyZeroMdTheme(mdEl, adminIsDark) {
     }
     clearZeroMdStylesheetCache();
     const themeTag = adminIsDark ? 'dark' : 'light';
-    const cssUrls = adminIsDark
-        ? [`https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown-dark.min.css?sc=${themeTag}`]
-        : [`https://cdn.jsdelivr.net/npm/github-markdown-css@5/github-markdown.min.css?sc=${themeTag}`];
+    // Lokal im Adapter (kein CDN): Installationen ohne Internet behalten die Hilfe-Styles.
+    const cssFile = adminIsDark ? 'css/github-markdown-dark.min.css' : 'css/github-markdown.min.css';
+    const cssUrls = [`${cssFile}?sc=${themeTag}`];
     mdEl.setAttribute('css-urls', JSON.stringify(cssUrls));
 
     const onRendered = () => {

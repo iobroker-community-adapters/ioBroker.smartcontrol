@@ -11,6 +11,9 @@
 
 **Tests:** ![Test and Release](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/workflows/Test%20and%20Release/badge.svg)
 
+## Sentry
+**This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
+
 ## Smart Control Adapter for ioBroker
 The `ioBroker.smartcontrol` adapter is a powerful tool for managing and automating various scenarios in your [ioBroker](https://github.com/ioBroker/ioBroker) home automation system. It allows you to define triggers, conditions, and actions to control your smart devices and create customized automation routines.
 
@@ -66,7 +69,6 @@ Please note that these screenshots are snapshots, providing an overview of the a
 * [**Permanent Smart Control ioBroker Forum Link (Splash Page)**](https://forum.iobroker.net/topic/36728/smart-control-adapter-splash-page)
 
 ## Notes
-* Sentry reporting, starting with js-controller 3.0, means that this adapter can use Sentry libraries to automatically report exceptions and code errors to developers. For more details and how to turn off error reporting, see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry).
 * Adapter icon made by [freepik](https://www.flaticon.com/authors/freepik) from [flaticon.com](https://www.flaticon.com/).</sup></sub>
 
 ## Contributing
@@ -87,6 +89,8 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (copilot) Adapter requires admin >= 7.7.22 now
 - (copilot) Adapter requires js-controller >= 6.0.11 now
 - (copilot) Adapter requires admin >= 7.6.17 now
+- (bluefox) Updated dependencies (adapter-core, release-script, testing) and repository checker fixes
+- (bluefox) `npm run test:js` works again and unit tests run in CI via `test:unit`
 
 ### 2.0.1 (2023-09-07)
 * (oelison) warn log for not existing objects removed (fixed)
@@ -261,9 +265,7 @@ can have an effect to your existing configuration.
 
 ### 0.2.0
 **Breaking Change**
-* German: In den Adapter-Optionen wurde der Reiter und die Tabelle "Ausführung" entfernt und stattdessen in "4. ZONEN" integriert. <br>Das bedeutet für euch: Falls ihr von einer vorherigen Version aktualisiert, sichert zuvor die Adapter-Einstellungen (blauer Knopf mit "Pfeil nach unten" ganz oben rechts in den Adapter-Optionen).
-Diese gehen sonst verloren. In einem Texteditor könnt ihr diese einsehen und dann in "4. ZONEN" unter Ausführung übertragen.
-* English: Tab "Execution" was removed and transferred to "4. ZONES". If you have installed and used a previous version of this adapter, please save your adapter configuration settings prior to update the adapter (adapter settings: blue button at the top right corner with 'arror down' symbol).
+* Tab "Execution" was removed and transferred to "4. ZONES". If you have installed and used a previous version of this adapter, please save your adapter configuration settings prior to update the adapter (adapter settings: blue button at the top right corner with 'arror down' symbol).
 
 Change Log for 0.2.0:
 * (Mic-M) New feature: Admin Options: Removed tab "5. EXECUTION" (German "5. AUSFÜHRUNG") and included in tab "4. ZONES"
@@ -370,10 +372,9 @@ Change Log for 0.2.0:
 MIT License
 
 Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
-Copyright (c) 2023 Christian Oelschlegel <iobrokermatrix@sciphy.de>
+Copyright (c) 2023 Christian Oelschlegel <iobrokermatrix@sciphy.de>  
+Copyright (c) 2022 Oelison <iobrokersmartcontrol@sciphy.de>  
 Copyright (c) 2020 Mic-M <iob.micm@gmail.com>
-
-Copyright (c) 2022 Oelison <iobrokersmartcontrol@sciphy.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

@@ -118,7 +118,7 @@
       "zh-cn": "控制设备更智能：通过分组（包括动作，打开窗口等）进行分组，并相应地设置目标设备"
     },
     "authors": [
-      "oelison <iobrokersmartcontrol(at)sciphy.de",
+      "oelison <iobrokersmartcontrol@sciphy.de>",
       "Mic-M <iob.micm@gmail.com>",
       "iobroker-community-adapters <iobroker-community-adapters@gmx.de>"
     ],
@@ -135,14 +135,17 @@
       "schedule",
       "zones"
     ],
-    "license": "MIT",
+    "licenseInformation": {
+      "type": "free",
+      "license": "MIT"
+    },
     "platform": "Javascript/Node.js",
-    "main": "main.js",
     "icon": "smartcontrol.png",
     "enabled": true,
     "extIcon": "https://raw.githubusercontent.com/iobroker-community-adapters/ioBroker.smartcontrol/master/admin/smartcontrol.png",
     "readme": "https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/README.md",
     "loglevel": "info",
+    "tier": 2,
     "mode": "daemon",
     "type": "logic",
     "compact": true,

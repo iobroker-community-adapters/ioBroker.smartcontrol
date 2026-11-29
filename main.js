@@ -1930,8 +1930,6 @@ class SmartControl extends utils.Adapter {
                     if (trigger.mimicMotion || (trigger.triggerIsMotion && stateObject.val===true)) {
                         // Zonen-Timer löschen, nicht nur den eigenen Melder: sonst läuft der Timer des anderen BWM weiter (#147)
                         this._clearMotionOffTimersForTrigger(trigger.triggerName);
-                        clearTimeout(trigger.motionTimer);
-                        trigger.motionTimer = null;
                     }
 
                     /**

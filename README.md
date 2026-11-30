@@ -81,6 +81,10 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
+
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
 - (crunchip77) Number comparators accept negatives and decimals (`<-200`, `>26,5`) (fixes #164)

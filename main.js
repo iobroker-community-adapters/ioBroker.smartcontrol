@@ -15,6 +15,7 @@
 // ioBroker Adapter core module
 const utils = require('@iobroker/adapter-core');
 const { MIDNIGHT_RESCHEDULE_DELAY_MS } = require('./lib/midnight-reschedule');
+const { isTriggerStateMatching } = require('./lib/trigger-match');
 
 /**
  * Main Adapter Class
@@ -2227,30 +2228,13 @@ class SmartControl extends utils.Adapter {
 
                     /**
                      * Verify if state value that was set matches with the config
+                     * (gleiche Hilfsfunktion wie Nachprüfung nach Zone-onAfter, Issue #4)
                      */
-                    // Check for >=, <=, >, <, !=/<>  and number, so like '>= 3', '<7'
-                    let comparatorSuccess = false;
-                    if (trigger.triggerTableId == 'tableTriggerDevices' && typeof trigger.triggerStateVal == 'string') {
-                        const res = this.x.helper.isNumComparatorMatching(stateObject.val, trigger.triggerStateVal);
-                        if (res.isComparator && res.result) {
-                            comparatorSuccess = true;
-                        } else if (res.isComparator && !res.result) {
-                            this.log.debug(
-                                `Trigger '${lpTriggerName}' activated, but not meeting 'comparator' condition (trigger state val: '${trigger.triggerStateVal}'), therefore, we disregard the activation.`,
-                            );
-                            continue; // We go out since we have a comparator, but not matching
-                        }
-                    }
-                    // Compare state value with config
-                    if (
-                        !comparatorSuccess &&
-                        trigger.triggerStateVal != undefined &&
-                        trigger.triggerStateVal != stateObject.val
-                    ) {
+                    if (!isTriggerStateMatching(stateObject.val, trigger.triggerStateVal, trigger.triggerTableId)) {
                         this.log.debug(
                             `Trigger '${lpTriggerName}' activated, but not meeting conditions (triggerStateVal '${trigger.triggerStateVal}' != stateObject.val '${stateObject.val}' ), therefore, we disregard the activation.`,
                         );
-                        continue; // Go out since no match
+                        continue;
                     }
 
                     /**

@@ -32,6 +32,7 @@
     "Never if...": "永远不会...",
     "Never switch if...": "如果...",
     "Never switch off if...": "切勿在以下情况下关闭电源...",
+    "Recheck after delay": "Recheck after delay",
     "Never switch on if...": "切勿在以下情况下开机...",
     "Number of entries in JSON states (0-500)": "JSON状态下的最大条目数（0-500）",
     "Object ID under": "下的对象ID",

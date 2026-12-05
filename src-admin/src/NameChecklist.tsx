@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import type React from 'react';
+import { useEffect } from 'react';
 import { Autocomplete, Checkbox, TextField, Typography } from '@mui/material';
 import { t } from './widgetI18n';
 

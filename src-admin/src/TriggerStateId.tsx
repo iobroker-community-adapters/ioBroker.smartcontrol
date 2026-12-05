@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Button, TextField, Typography } from '@mui/material';
 import { DialogSelectID } from '@iobroker/gui-components';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';

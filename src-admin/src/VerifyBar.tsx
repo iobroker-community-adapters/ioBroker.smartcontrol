@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Alert, Button, Stack } from '@mui/material';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 import { t } from './widgetI18n';

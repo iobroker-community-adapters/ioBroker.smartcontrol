@@ -1,4 +1,5 @@
 import type React from 'react';
+import { createRef } from 'react';
 import { Box, Tab, Tabs } from '@mui/material';
 import { Error as ErrorIcon } from '@mui/icons-material';
 import { ConfigGeneric, ConfigPanel, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
@@ -33,6 +34,50 @@ function isTabChanged(
 
 interface TabHostState extends ConfigGenericState {
     tab: string;
+    /** Gemessene Höhe in px; null = noch nicht gemessen (dann FALLBACK_HEIGHT). */
+    height: number | null;
+}
+
+/** Nur bis zur ersten Messung oder wenn kein scrollender Vorfahre gefunden wird. */
+const FALLBACK_HEIGHT = 'calc(100vh - 235px)';
+/** Kleiner wird es nicht; dann scrollt eben die ganze Seite. */
+const MIN_HEIGHT = 300;
+
+/**
+ * Nächster Vorfahre, der selbst scrollt: der Inhaltsbereich der Admin-Konfigurationsseite.
+ *
+ * @param el - Wurzel-Element der Tab-Leiste
+ */
+function findScrollParent(el: HTMLElement): HTMLElement | null {
+    const view = el.ownerDocument.defaultView || window;
+    let node = el.parentElement;
+    while (node && node !== el.ownerDocument.body) {
+        const overflowY = view.getComputedStyle(node).overflowY;
+        if (overflowY === 'auto' || overflowY === 'scroll' || overflowY === 'overlay') {
+            return node;
+        }
+        node = node.parentElement;
+    }
+    return null;
+}
+
+/**
+ * Abstände unter dem Element bis zum Rand des scrollenden Bereichs (Paddings der Panels).
+ *
+ * @param el - Wurzel-Element der Tab-Leiste
+ * @param scroller - scrollender Vorfahre aus findScrollParent()
+ */
+function spaceBelow(el: HTMLElement, scroller: HTMLElement): number {
+    const view = el.ownerDocument.defaultView || window;
+    let space = 0;
+    for (let node: HTMLElement | null = el; node && node !== scroller; node = node.parentElement) {
+        const cs = view.getComputedStyle(node);
+        space += parseFloat(cs.marginBottom) || 0;
+        if (node !== el) {
+            space += (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderBottomWidth) || 0);
+        }
+    }
+    return space + (parseFloat(view.getComputedStyle(scroller).paddingBottom) || 0);
 }
 
 /** jsonConfig-Custom: Tab-Panels in schema.custom.items (items direkt am Custom ist Schema-verboten). */
@@ -56,6 +101,11 @@ function dialogStorage(win: Window): Storage {
  * originalData geändert haben — unabhängig davon, welchen Tab man anklickt.
  */
 export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostState> {
+    private rootRef = createRef<HTMLDivElement>();
+    private scroller: HTMLElement | null = null;
+    private resizeObserver: ResizeObserver | null = null;
+    private frame = 0;
+
     constructor(props: ConfigGenericProps) {
         super(props);
         const items = schemaItems(props.schema);
@@ -63,8 +113,62 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
         const dialogName = (props as ConfigGenericProps & { dialogName?: string }).dialogName;
         const stored = dialogStorage(window).getItem(`${dialogName || 'App'}.${props.oContext.adapterName}`) || '';
         const tab = names.includes(stored) ? stored : names[0] || '';
-        this.state = { ...this.state, tab };
+        this.state = { ...this.state, tab, height: null };
     }
+
+    async componentDidMount(): Promise<void> {
+        const parentMount = super.componentDidMount();
+        // Höhe messen statt schätzen: Admin-Versionen und Ansichten (Seite, Dialog) haben
+        // unterschiedlich viel Rahmen über und unter der Konfiguration.
+        const el = this.rootRef.current;
+        this.scroller = el ? findScrollParent(el) : null;
+        if (this.scroller) {
+            if (typeof ResizeObserver !== 'undefined') {
+                this.resizeObserver = new ResizeObserver(this.scheduleMeasure);
+                this.resizeObserver.observe(this.scroller);
+            }
+            window.addEventListener('resize', this.scheduleMeasure);
+            this.scheduleMeasure();
+        }
+        await parentMount;
+    }
+
+    componentWillUnmount(): void {
+        this.resizeObserver?.disconnect();
+        this.resizeObserver = null;
+        window.removeEventListener('resize', this.scheduleMeasure);
+        if (this.frame) {
+            cancelAnimationFrame(this.frame);
+            this.frame = 0;
+        }
+        super.componentWillUnmount();
+    }
+
+    private scheduleMeasure = (): void => {
+        if (!this.frame) {
+            this.frame = requestAnimationFrame(this.measure);
+        }
+    };
+
+    /** Höhe = sichtbare Höhe des scrollenden Bereichs ab unserer Oberkante, minus Paddings darunter. */
+    private measure = (): void => {
+        this.frame = 0;
+        const el = this.rootRef.current;
+        const scroller = this.scroller;
+        if (!el || !scroller) {
+            return;
+        }
+        const top =
+            el.getBoundingClientRect().top -
+            scroller.getBoundingClientRect().top -
+            scroller.clientTop +
+            scroller.scrollTop;
+        // 1 px Reserve gegen Rundung, sonst erscheint ein zweiter Scrollbalken.
+        const height = Math.max(MIN_HEIGHT, Math.floor(scroller.clientHeight - top - spaceBelow(el, scroller)) - 1);
+        if (height !== this.state.height) {
+            this.setState({ height });
+        }
+    };
 
     private setTab = (_e: React.SyntheticEvent, tab: string): void => {
         const dialogName = (this.props as ConfigGenericProps & { dialogName?: string }).dialogName;
@@ -83,14 +187,17 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
         const original = (this.props.originalData || {}) as Record<string, unknown>;
         const inst = instanceId(this.props.oContext);
         const activeSchema = items[tab];
+        const height = this.state.height !== null ? `${this.state.height}px` : FALLBACK_HEIGHT;
 
         return (
             <Box
+                ref={this.rootRef}
                 sx={{
                     width: '100%',
                     // Feste Höhe: Prüfen+Tabs bleiben sichtbar, nur die Tabelle scrollt.
-                    height: 'calc(100vh - 235px)',
-                    maxHeight: 'calc(100vh - 235px)',
+                    // Gemessen in measure(), damit der Bereich bis zur Speichern-Leiste reicht.
+                    height,
+                    maxHeight: height,
                     display: 'flex',
                     flexDirection: 'column',
                     overflow: 'hidden',

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.1.0",
+    "version": "2.1.1",
     "news": {
+      "2.1.1": {
+        "en": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "de": "Admin: jsonConfig statt Materialize (Issue #309)\nZonen-Overwrite gilt auch in der alten String-Form (`\"95\"`)\nHilfe und README-Screenshots an die neue Oberfläche angepasst",
+        "ru": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "pt": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "nl": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "fr": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "it": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "es": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "pl": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "uk": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
+        "zh-cn": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI"
+      },
       "2.1.0": {
         "en": "Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)\nNumber comparators accept negatives and decimals (`<-200`, `>26,5`) (fixes #164)\nBoolean comparison values: accept 1/0/on/off; clearer error if the value column is empty (fixes #170)\nHonour \"Do not verify\" for target off on timer timeout; URL targets (always do-not-verify) now call the off URL on every motion timeout (fixes #7)\nMotion off-timer once per zone, restart on last PIR (fixes #147)\nTime triggers at 00:00 fire before midnight re-schedule (fixes #8)\nAdmin: help markdown readable in light and dark ioBroker themes (fixes #5)\nMigrate to ESLint 9 and @iobroker/eslint-config (fixes #212)\nAdapter requires node.js >= 22.19.0 now\nAdapter requires node.js >= 22 now\nAdapter requires node.js >= 20 now.\nAdapter requires admin >= 7.7.22 now\nAdapter requires js-controller >= 6.0.11 now\nAdapter requires admin >= 7.6.17 now\nUpdated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes\n`npm run test:js` works again and unit tests run in CI via `test:unit`",
         "de": "Akzeptiere 5 Cron-Trigger wie `0 15 * * 1-5` wieder (fixes #281)\nKomparatoren akzeptieren Negative und Dezimalzahlen (`<-200`, `>26,5`) (fixes #164)\nBoolesche Vergleichswerte: 1/0/an/aus; Fehler klarer, wenn die Wertespalte leer ist (behebt #170)\n„Nicht verifizieren“ bei Timeout beachten; URL-Ziele (immer nicht verifizieren) rufen die Off-URL jetzt bei jedem Timeout ab (behebt #7)\nAbschalten pro Zone, Neustart beim letzten PIR (Fixes #147)\nAuslösezeit um 00:00 Uhr vor Mitternacht umplanen (Fixes #8)\nAdmin: Help-Markdown in hellen und dunklen ioBroker-Themes (behebt #5)\nMigrieren zu ESLint 9 und @iobroker /eslint-config (fix #212)\nAdapter benötigt jetzt node.js >= 22.19.0\nAdapter benötigt jetzt node.js >= 22\nAdapter benötigt jetzt node.js >= 20.\nAdapter benötigt jetzt admin >= 7.7.22\nAdapter benötigt jetzt JS-Controller >= 6.0.11\nAdapter benötigt jetzt admin >= 7.6.17\nAbhängigkeiten (Adapter-Core, Release-Script, Testing, Mocha) und Repository-Checker behoben\n`npm run test:js` läuft wieder und Unit-Tests in CI über",
@@ -169,7 +182,7 @@
       }
     ],
     "adminUI": {
-      "config": "materialize"
+      "config": "json"
     }
   },
   "native": {

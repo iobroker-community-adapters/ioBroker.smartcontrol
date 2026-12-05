@@ -1,19 +1,11 @@
-Durch Doppelklick oder F2 kannst du hier individuelle Optionen für Zielgeräte setzen.<br>
-<details>
-  <summary style="padding-bottom:-20px">Weitere Erklärung (hier klicken)</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below -->
+Unter **Pro Zielgerät** kannst du pro Gerät in **dieser Zone** den AN-Wert und eine extra Verzögerung setzen. Die Felder liegen direkt unter der Zielgeräte-Auswahl, nicht in einem Extra-Dialog.
 
+- **AN-Wert nur dieses Gerät:** überschreibt *Wert für an* aus **1. Zielgeräte**. Leer = unverändert.
+- **extra Verzögerung nur dieses Gerät (s):** zusätzlich zur Zonen-Verzögerung *Verzögerung vor AN*. `0` oder leer = keine extra Wartezeit für dieses Gerät.
 
-### Beispiele
- * **{** `val:Radio Chillout, delay:20` **}**
- * **{** `delay:30` **}**
- * **{** `val:true` **}**
+Beispiele:
 
-### Erklärung
- * **val**: Hiermit wird der *Wert für 'an'* von *1. ZIELGERÄTE* überschrieben.
- * **delay**: Hiermit wird *Verzögertes Einschalten des Zielgerätes* von *1. ZIELGERÄTE* durch die angegebene Anzahl Sekunden überschrieben. Zum Deaktivieren kannst du `delay:0` eintragen.<br>*Beispiel-Anwendungsfall (Use Case)*: Schalte den Strom-Zwischenstecker sofort ein, warte 30 Sekunden und schalte dann den Fernseher ein (weil er z.B. vorher noch nicht auf IR-Befehle reagiert) und dimme nach 50 Sekunden das Licht im TV-Eck.
+- Fernseher: AN-Wert `Radio Chillout`, extra Verzögerung `20` — Strom sofort (Zone), TV 20 s später mit anderem Wert.
+- Nur Verzögerung `30` — gleicher AN-Wert wie in 1. Zielgeräte, Gerät 30 s später.
 
-#### Hinweis
-Diese Funktion wurde mit Adapter-Version 0.5.3 erweitert, in den Vor-Versionen konnte man hier lediglich einen neuen Zielwert setzen mit z.B. **{** `Radio Chillout` **}**. Dies unterstützt der Adapter weiterhin. Falls du also nur den Zielwert überschreiben willst, kannst du einfach **{** `Radio Chillout` **}** eingeben, anstatt **{** `val:Radio Chillout` **}**. Aber wenn du auch ein **delay** (Verzögertes Einschalten) setzen willst, musst du **{** `val:Radio Chillout, delay:20` **}** eingeben. Delay alleine, also **{** `delay:20` **}** geht natürlich auch, dann wird der Zielwert natürlich nicht überschrieben.
-
-</details>
+Alter Schreibweise `{val:…, delay:…}` in der Tabelle gibt es in dieser UI nicht mehr; die zwei Felder speichern dasselbe.

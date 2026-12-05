@@ -1,0 +1,2 @@
+# Windows-Checkout bleibt LF, sonst fällt prettier (Delete CR) lokal wieder um.
+* text=auto eol=lf

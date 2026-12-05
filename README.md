@@ -83,6 +83,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 -->
 
 ### **WORK IN PROGRESS**
+- (GermanBluefox) Updated packages (axios, cron-parser 5, chai 6, sinon 22, gulp 5 and others)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
 - (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
 

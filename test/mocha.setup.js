@@ -5,8 +5,9 @@ process.on('unhandledRejection', (e) => {
 
 // enable the should interface with sinon
 // and load chai-as-promised and sinon-chai by default
-const sinonChai = require('sinon-chai');
-const chaiAsPromised = require('chai-as-promised');
+// chai >= 5, chai-as-promised >= 8 and sinon-chai >= 4 are ESM-only: require() returns the module namespace
+const sinonChai = require('sinon-chai').default;
+const chaiAsPromised = require('chai-as-promised').default;
 const { should, use } = require('chai');
 
 should();

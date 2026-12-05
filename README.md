@@ -91,6 +91,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
 - (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
 - (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
+- (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)

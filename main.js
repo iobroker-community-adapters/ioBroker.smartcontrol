@@ -625,9 +625,9 @@ class SmartControl extends utils.Adapter {
             this.x.schedules.midnight = this.x.mSchedule.scheduleJob('0 0 * * *', () => {
                 // Nicht sofort re-schedulen: cancel() in derselben Sekunde verschluckt 00:00-Auslöser (#8).
                 if (this.x.midnightRescheduleTimer) {
-                    clearTimeout(this.x.midnightRescheduleTimer);
+                    this.clearTimeout(this.x.midnightRescheduleTimer);
                 }
-                this.x.midnightRescheduleTimer = setTimeout(() => {
+                this.x.midnightRescheduleTimer = this.setTimeout(() => {
                     this.x.midnightRescheduleTimer = null;
                     this._asyncOnReady_asyncScheduleTriggerTimes();
                     if (this.x.systemConfig.latitude && this.x.systemConfig.longitude) {
@@ -1093,7 +1093,7 @@ class SmartControl extends utils.Adapter {
                                         this.x[lpTimerObjId][lpZoneRow.name],
                                     );
                                     if (lpTimeLeft > -1) {
-                                        clearTimeout(this.x[lpTimerObjId][lpZoneRow.name]);
+                                        this.clearTimeout(this.x[lpTimerObjId][lpZoneRow.name]);
                                         this.x[lpTimerObjId][lpZoneRow.name] = null;
                                         timerCounter++;
                                     }
@@ -1178,7 +1178,7 @@ class SmartControl extends utils.Adapter {
                 timersMotionOff: 'zone motion off-timer',
             });
             if (this.x.midnightRescheduleTimer) {
-                clearTimeout(this.x.midnightRescheduleTimer);
+                this.clearTimeout(this.x.midnightRescheduleTimer);
                 this.x.midnightRescheduleTimer = null;
                 timeoutCounter++;
             }
@@ -1222,7 +1222,7 @@ class SmartControl extends utils.Adapter {
                 const timeLeft = this.x.helper.getTimeoutTimeLeft(this.x[lpKey][timerName]);
                 if (timeLeft > -1) {
                     this.x.helper.logExtendedInfo(`Clearing currently running ${lpTimerTypeName}: ${timerName}`);
-                    clearTimeout(this.x[lpKey][timerName]);
+                    this.clearTimeout(this.x[lpKey][timerName]);
                     this.x[lpKey][timerName] = null;
                     timeoutCounter++;
                 }
@@ -1255,7 +1255,7 @@ class SmartControl extends utils.Adapter {
                 this.log.debug(
                     `Clearing zone motion off-timer '${lpZoneRow.name}' (${(timeLeft / 1000).toFixed(0)}s left) because motion on '${triggerName}'.`,
                 );
-                clearTimeout(this.x.timersMotionOff[lpZoneRow.name]);
+                this.clearTimeout(this.x.timersMotionOff[lpZoneRow.name]);
                 this.x.timersMotionOff[lpZoneRow.name] = null;
             }
         }

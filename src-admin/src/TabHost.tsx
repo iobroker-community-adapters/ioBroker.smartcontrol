@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { Box, Tab, Tabs } from '@mui/material';
 import { Error as ErrorIcon } from '@mui/icons-material';
 import { ConfigGeneric, ConfigPanel, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';

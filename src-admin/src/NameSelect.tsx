@@ -1,4 +1,4 @@
-import React from 'react';
+import type React from 'react';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
 import NameChecklist from './NameChecklist';
 import { namesFrom, type NamedRow } from './configTypes';

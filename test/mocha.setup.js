@@ -5,9 +5,12 @@ process.on('unhandledRejection', (e) => {
 
 // enable the should interface with sinon
 // and load chai-as-promised and sinon-chai by default
-// chai >= 5, chai-as-promised >= 8 and sinon-chai >= 4 are ESM-only: require() returns the module namespace
-const sinonChai = require('sinon-chai').default;
-const chaiAsPromised = require('chai-as-promised').default;
+// chai, sinon-chai and chai-as-promised come with @iobroker/testing.
+// Newer, ESM-only versions return the module namespace on require(), so take .default if present.
+const sinonChaiModule = require('sinon-chai');
+const chaiAsPromisedModule = require('chai-as-promised');
+const sinonChai = sinonChaiModule.default || sinonChaiModule;
+const chaiAsPromised = chaiAsPromisedModule.default || chaiAsPromisedModule;
 const { should, use } = require('chai');
 
 should();

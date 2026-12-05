@@ -1,5 +1,4 @@
 import type React from 'react';
-import { createRef } from 'react';
 import { Box, Tab, Tabs } from '@mui/material';
 import { Error as ErrorIcon } from '@mui/icons-material';
 import { ConfigGeneric, ConfigPanel, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
@@ -101,7 +100,7 @@ function dialogStorage(win: Window): Storage {
  * originalData geändert haben — unabhängig davon, welchen Tab man anklickt.
  */
 export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostState> {
-    private rootRef = createRef<HTMLDivElement>();
+    private rootEl: HTMLDivElement | null = null;
     private scroller: HTMLElement | null = null;
     private resizeObserver: ResizeObserver | null = null;
     private frame = 0;
@@ -116,24 +115,48 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
         this.state = { ...this.state, tab, height: null };
     }
 
-    async componentDidMount(): Promise<void> {
-        const parentMount = super.componentDidMount();
-        // Höhe messen statt schätzen: Admin-Versionen und Ansichten (Seite, Dialog) haben
-        // unterschiedlich viel Rahmen über und unter der Konfiguration.
-        const el = this.rootRef.current;
-        this.scroller = el ? findScrollParent(el) : null;
-        if (this.scroller) {
-            if (typeof ResizeObserver !== 'undefined') {
-                this.resizeObserver = new ResizeObserver(this.scheduleMeasure);
-                this.resizeObserver.observe(this.scroller);
-            }
-            window.addEventListener('resize', this.scheduleMeasure);
-            this.scheduleMeasure();
-        }
-        await parentMount;
+    componentWillUnmount(): void {
+        this.stopMeasuring();
+        super.componentWillUnmount();
     }
 
-    componentWillUnmount(): void {
+    /**
+     * Callback-Ref statt createRef + componentDidMount: ConfigGeneric rendert beim Mounten noch null
+     * (calculatedValues kommen erst asynchron), das Element entsteht also erst später.
+     *
+     * @param node - Wurzel-Element der Tab-Leiste, null beim Entfernen
+     */
+    private setRootEl = (node: HTMLDivElement | null): void => {
+        if (node === this.rootEl) {
+            return;
+        }
+        this.stopMeasuring();
+        this.rootEl = node;
+        if (node) {
+            this.startMeasuring(node);
+        }
+    };
+
+    /**
+     * Höhe messen statt schätzen: Admin-Versionen und Ansichten (Seite, Dialog) haben
+     * unterschiedlich viel Rahmen über und unter der Konfiguration.
+     *
+     * @param el - Wurzel-Element der Tab-Leiste
+     */
+    private startMeasuring(el: HTMLDivElement): void {
+        this.scroller = findScrollParent(el);
+        if (!this.scroller) {
+            return;
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+            this.resizeObserver = new ResizeObserver(this.scheduleMeasure);
+            this.resizeObserver.observe(this.scroller);
+        }
+        window.addEventListener('resize', this.scheduleMeasure);
+        this.scheduleMeasure();
+    }
+
+    private stopMeasuring(): void {
         this.resizeObserver?.disconnect();
         this.resizeObserver = null;
         window.removeEventListener('resize', this.scheduleMeasure);
@@ -141,7 +164,7 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
             cancelAnimationFrame(this.frame);
             this.frame = 0;
         }
-        super.componentWillUnmount();
+        this.scroller = null;
     }
 
     private scheduleMeasure = (): void => {
@@ -153,7 +176,7 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
     /** Höhe = sichtbare Höhe des scrollenden Bereichs ab unserer Oberkante, minus Paddings darunter. */
     private measure = (): void => {
         this.frame = 0;
-        const el = this.rootRef.current;
+        const el = this.rootEl;
         const scroller = this.scroller;
         if (!el || !scroller) {
             return;
@@ -191,7 +214,7 @@ export default class TabHost extends ConfigGeneric<ConfigGenericProps, TabHostSt
 
         return (
             <Box
-                ref={this.rootRef}
+                ref={this.setRootEl}
                 sx={{
                     width: '100%',
                     // Feste Höhe: Prüfen+Tabs bleiben sichtbar, nur die Tabelle scrollt.

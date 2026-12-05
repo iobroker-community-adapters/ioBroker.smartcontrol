@@ -91,6 +91,7 @@
         "it": "Miglioramento: ora, tutte le convalide della configurazione dell'adattatore vengono eseguite durante il salvataggio della configurazione dell'adattatore e tutti gli errori identificati vengono visualizzati in una finestra di dialogo. Risolve il problema # 61",
         "es": "Mejora: ahora, todas las validaciones de la configuración del adaptador tienen lugar mientras se guarda la configuración del adaptador, y todos los errores identificados se muestran en un cuadro de diálogo. Aborda el problema # 61",
         "pl": "Ulepszenie: teraz wszystkie sprawdzanie poprawności konfiguracji adaptera mają miejsce podczas zapisywania konfiguracji adaptera, a wszystkie zidentyfikowane błędy są wyświetlane w oknie dialogowym. Rozwiązuje problem nr 61",
+        "uk": "Покращення: тепер усі перевірки конфігурації адаптера виконуються під час збереження конфігурації адаптера, а всі виявлені помилки відображаються в діалоговому вікні. Вирішує проблему #61",
         "zh-cn": "增强功能：现在，所有适配器配置验证都在保存适配器配置的同时进行，并且所有已识别的错误均显示在对话框中。解决了问题61"
       }
     },
@@ -104,6 +105,7 @@
       "it": "Smart Control",
       "es": "Smart Control",
       "pl": "Smart Control",
+      "uk": "Smart Control",
       "zh-cn": "Smart Control"
     },
     "desc": {
@@ -116,6 +118,7 @@
       "it": "Controlla i dispositivi in ​​modo più intelligente: raggruppando, inclusi trigger come movimento, apertura della finestra, ecc. E imposta i dispositivi di destinazione di conseguenza",
       "es": "Controle los dispositivos de manera más inteligente: agrupando, incluidos los desencadenantes como el movimiento, la ventana de apertura, etc.",
       "pl": "Inteligentniejsze sterowanie urządzeniami: przez grupowanie, w tym wyzwalaczy, takich jak ruch, otwieranie okna itp. I odpowiednie ustawianie urządzeń docelowych",
+      "uk": "Керуйте пристроями розумніше: за допомогою групування, з урахуванням тригерів, як-от рух, відчинення вікна тощо, і відповідного налаштування цільових пристроїв",
       "zh-cn": "控制设备更智能：通过分组（包括动作，打开窗口等）进行分组，并相应地设置目标设备"
     },
     "authors": [

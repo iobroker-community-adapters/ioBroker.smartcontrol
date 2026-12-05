@@ -83,8 +83,11 @@ We welcome contributions and collaboration from the community to continue enhanc
 -->
 
 ### **WORK IN PROGRESS**
+- (GermanBluefox) Updated packages (axios, cron-parser 5, chai 6, sinon 22, gulp 5 and others)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
 - (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
+- (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)
+- (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
 - (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
 
 ### 2.1.0 (2026-11-29)

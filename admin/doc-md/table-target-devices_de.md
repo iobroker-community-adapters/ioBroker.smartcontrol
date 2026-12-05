@@ -6,6 +6,9 @@ Normalerweise sind diese gleich (Datenpunkt erwartet `true`/`false`) für das Ei
 
 Für jede Tabellenzeile fügt dieser Adapter verknüpfte Datenpunkte zu `smartcontrol.x.targetDevices.xxx` hinzu. Wenn du diese Datenpunkte änderst, wird der ursprüngliche Ziel-Datenpunkt entsprechend geändert, und umgekehrt.
 
+*Wie sende ich eine Benachrichtigung (Telegram usw.)?*
+Verwende als Ziel einen Datenpunkt des Messenger-Adapters, der einen Text entgegennimmt, z.B. `telegram.0.communicate.response`. Trage die Nachricht als "Wert für 'an'" ein (z.B. `Fenster A ist offen bei Regen`) und aktiviere "Prüfung deakiv. (an)", sonst wird derselbe Text nur einmal geschrieben. Für Adapter ohne einen solchen Datenpunkt (z.B. E-Mail) nimm einen Datenpunkt unter `0_userdata.0` als Ziel und sende die Nachricht mit einem kleinen Skript (`sendTo`).
+
 | Spalte   |  Pflichtfeld |  Beschreibung |
 |----------|:------------:|-------|
 | ![image](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/img/check_box-24px.svg?raw=true) |  Ja          | Aktiviert/Deaktiviert diese Tabellenzeile. Falls nicht aktiviert, wird diese Tabellenzeile vom Adapter nicht beachtet. In den Adapter-Optionen, unter 'WEITERE OPTIONEN > Eingabe-Validierung' kannst du übrigens einstellen, dass auch deaktivierte Zeilen auf Gültigkeit geprüft werden. |

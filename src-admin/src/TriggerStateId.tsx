@@ -1,7 +1,8 @@
 import type React from 'react';
-import { Button, TextField, Typography } from '@mui/material';
+import { Button, Typography } from '@mui/material';
 import { DialogSelectID } from '@iobroker/gui-components';
 import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from '@iobroker/json-config';
+import StickyTextField from './StickyTextField';
 import { t } from './widgetI18n';
 
 interface TriggerStateIdState extends ConfigGenericState {
@@ -120,14 +121,14 @@ export default class TriggerStateId extends ConfigGeneric<ConfigGenericProps, Tr
                         {t('sc_userstate_under')} {prefix}
                         {t('sc_userstate_auto')}
                     </Typography>
-                    <TextField
+                    <StickyTextField
                         variant="standard"
                         fullWidth
                         size="small"
                         value={short}
                         placeholder={t('sc_userstate_placeholder')}
                         helperText={t('sc_userstate_short')}
-                        onChange={e => void this.onChange(attr, e.target.value)}
+                        onCommit={next => void this.onChange(attr, next)}
                     />
                 </div>
             );
@@ -135,12 +136,12 @@ export default class TriggerStateId extends ConfigGeneric<ConfigGenericProps, Tr
 
         return (
             <div style={{ display: 'flex', alignItems: 'flex-end' }}>
-                <TextField
+                <StickyTextField
                     variant="standard"
                     fullWidth
                     size="small"
                     value={value}
-                    onChange={e => void this.onChange(attr, e.target.value)}
+                    onCommit={next => void this.onChange(attr, next)}
                 />
                 <Button
                     color="inherit"

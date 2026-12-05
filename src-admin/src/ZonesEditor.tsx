@@ -10,7 +10,6 @@ import {
     FormGroup,
     IconButton,
     Stack,
-    TextField,
     Typography,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -24,6 +23,7 @@ import { ConfigGeneric, type ConfigGenericProps, type ConfigGenericState } from 
 import { t } from './widgetI18n';
 import HelpMd from './HelpMd';
 import NameChecklist from './NameChecklist';
+import StickyTextField from './StickyTextField';
 import { namesFrom, type ExecutionRow, type NamedRow, type ZoneRow } from './configTypes';
 
 const WEEKDAYS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
@@ -107,11 +107,39 @@ function emptyZone(): ZoneRow {
 type ZonesState = ConfigGenericState & {
     dragFrom?: number | null;
     dropAt?: number | null;
+    /** Welche Akkordeons offen sind (Indizes). Nicht den Namen als React-Key nutzen — sonst klappt es bei jedem Buchstaben zu. */
+    open?: number[];
 };
+
+/**
+ * Offene Zeilen mitziehen, wenn sich die Reihenfolge ändert.
+ *
+ * @param open
+ * @param from
+ * @param to
+ */
+function shiftOpen(open: number[], from: number, to: number): number[] {
+    return open.map(i => {
+        if (i === from) {
+            return to;
+        }
+        if (from < to && i > from && i <= to) {
+            return i - 1;
+        }
+        if (to < from && i >= to && i < from) {
+            return i + 1;
+        }
+        return i;
+    });
+}
 
 export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, ZonesState> {
     private setZones(zones: ZoneRow[]): void {
         void this.onChange('tableZones', zones);
+    }
+
+    private openList(): number[] {
+        return this.state.open || [];
     }
 
     /**
@@ -127,6 +155,7 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
         }
         const [row] = zones.splice(from, 1);
         zones.splice(to, 0, row);
+        this.setState({ open: shiftOpen(this.openList(), from, to) });
         this.setZones(zones);
     }
 
@@ -194,8 +223,14 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                     const dropAt = this.state.dropAt;
                     return (
                         <Accordion
-                            key={zone.name ? `z-${zone.name}` : `i-${index}`}
-                            defaultExpanded={false}
+                            key={`zone-row-${index}`}
+                            expanded={this.openList().includes(index)}
+                            onChange={(_, expanded) => {
+                                const cur = this.openList();
+                                this.setState({
+                                    open: expanded ? [...cur, index] : cur.filter(i => i !== index),
+                                });
+                            }}
                             onDragOver={e => {
                                 e.preventDefault();
                                 if (dropAt !== index) {
@@ -292,6 +327,10 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                         );
                                         const next = [...zones];
                                         next.splice(index + 1, 0, copy);
+                                        const at = index + 1;
+                                        this.setState({
+                                            open: [...this.openList().map(i => (i >= at ? i + 1 : i)), at],
+                                        });
                                         this.setZones(next);
                                     }}
                                 >
@@ -302,18 +341,23 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                     aria-label={t('sc_delete_zone')}
                                     onClick={e => {
                                         e.stopPropagation();
+                                        this.setState({
+                                            open: this.openList()
+                                                .filter(i => i !== index)
+                                                .map(i => (i > index ? i - 1 : i)),
+                                        });
                                         this.setZones(zones.filter((_, i) => i !== index));
                                     }}
                                 >
                                     <DeleteIcon />
                                 </IconButton>
                             </AccordionSummary>
-                            <AccordionDetails>
+                            <AccordionDetails onClick={e => e.stopPropagation()}>
                                 <Stack spacing={2}>
-                                    <TextField
+                                    <StickyTextField
                                         label={t('sc_name')}
                                         value={zone.name || ''}
-                                        onChange={e => this.patchZone(index, { name: e.target.value })}
+                                        onCommit={name => this.patchZone(index, { name })}
                                         fullWidth
                                     />
                                     <Box>
@@ -357,15 +401,13 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                                         sx={{ alignItems: { sm: 'center' }, mb: 1, flexWrap: 'wrap' }}
                                                     >
                                                         <Typography sx={{ minWidth: 160 }}>{targetName}</Typography>
-                                                        <TextField
+                                                        <StickyTextField
                                                             size="small"
                                                             label={t('sc_overwrite_val')}
-                                                            value={obj.val || ''}
-                                                            onChange={e => {
+                                                            value={String(obj.val || '')}
+                                                            onCommit={val => {
                                                                 const next = { ...overwrite };
-                                                                const val = e.target.value;
                                                                 const delay = obj.delay ?? '';
-                                                                // Beide leer = Eintrag weg, sonst prüft verifyConfig ein leeres Objekt
                                                                 if (!val && (delay === '' || delay == null)) {
                                                                     delete next[targetName];
                                                                 } else {
@@ -374,14 +416,13 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                                                 this.patchZone(index, { targetsOverwrite: next });
                                                             }}
                                                         />
-                                                        <TextField
+                                                        <StickyTextField
                                                             size="small"
                                                             type="number"
                                                             label={t('sc_overwrite_delay')}
-                                                            value={obj.delay ?? ''}
-                                                            onChange={e => {
+                                                            value={String(obj.delay ?? '')}
+                                                            onCommit={delay => {
                                                                 const next = { ...overwrite };
-                                                                const delay = e.target.value;
                                                                 const val = obj.val || '';
                                                                 if (!val && (delay === '' || delay == null)) {
                                                                     delete next[targetName];
@@ -402,11 +443,11 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                             direction="row"
                                             spacing={2}
                                         >
-                                            <TextField
+                                            <StickyTextField
                                                 type="number"
                                                 label={t('sc_onAfter')}
-                                                value={zone.onAfter ?? ''}
-                                                onChange={e => this.patchZone(index, { onAfter: e.target.value })}
+                                                value={String(zone.onAfter ?? '')}
+                                                onCommit={onAfter => this.patchZone(index, { onAfter })}
                                             />
                                             <FormControlLabel
                                                 control={
@@ -419,11 +460,11 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                                 }
                                                 label={t('sc_recheck')}
                                             />
-                                            <TextField
+                                            <StickyTextField
                                                 type="number"
                                                 label={t('sc_offAfter')}
-                                                value={zone.offAfter ?? ''}
-                                                onChange={e => this.patchZone(index, { offAfter: e.target.value })}
+                                                value={String(zone.offAfter ?? '')}
+                                                onCommit={offAfter => this.patchZone(index, { offAfter })}
                                             />
                                         </Stack>
                                     </Box>
@@ -485,25 +526,25 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                                             }
                                                             label={t('sc_active')}
                                                         />
-                                                        <TextField
+                                                        <StickyTextField
                                                             size="small"
                                                             label={t('sc_start')}
                                                             value={win.start || ''}
-                                                            onChange={e => {
+                                                            onCommit={start => {
                                                                 const next = [...windows];
-                                                                next[wIndex] = { ...win, start: e.target.value };
+                                                                next[wIndex] = { ...win, start };
                                                                 this.patchZone(index, {
                                                                     executionJson: JSON.stringify(next),
                                                                 });
                                                             }}
                                                         />
-                                                        <TextField
+                                                        <StickyTextField
                                                             size="small"
                                                             label={t('sc_end')}
                                                             value={win.end || ''}
-                                                            onChange={e => {
+                                                            onCommit={end => {
                                                                 const next = [...windows];
-                                                                next[wIndex] = { ...win, end: e.target.value };
+                                                                next[wIndex] = { ...win, end };
                                                                 this.patchZone(index, {
                                                                     executionJson: JSON.stringify(next),
                                                                 });
@@ -617,10 +658,10 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                             </Button>
                                         </Box>
                                     )}
-                                    <TextField
+                                    <StickyTextField
                                         label={t('sc_infoText')}
                                         value={zone.infoText || ''}
-                                        onChange={e => this.patchZone(index, { infoText: e.target.value })}
+                                        onCommit={infoText => this.patchZone(index, { infoText })}
                                         fullWidth
                                         multiline
                                     />
@@ -632,7 +673,11 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                 <Button
                     variant="outlined"
                     startIcon={<AddIcon />}
-                    onClick={() => this.setZones([...zones, emptyZone()])}
+                    onClick={() => {
+                        const at = zones.length;
+                        this.setState({ open: [...this.openList(), at] });
+                        this.setZones([...zones, emptyZone()]);
+                    }}
                 >
                     {t('sc_add_zone')}
                 </Button>

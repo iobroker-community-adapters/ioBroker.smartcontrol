@@ -1,21 +1,8 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.1.1",
+    "version": "2.1.0",
     "news": {
-      "2.1.1": {
-        "en": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "de": "Admin: jsonConfig statt Materialize (Issue #309)\nZonen-Overwrite gilt auch in der alten String-Form (`\"95\"`)\nHilfe und README-Screenshots an die neue Oberfläche angepasst",
-        "ru": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "pt": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "nl": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "fr": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "it": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "es": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "pl": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "uk": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI",
-        "zh-cn": "Admin: jsonConfig instead of Materialize (issue #309)\nZone target overwrite still works with the old string format (`\"95\"`)\nHelp texts and README screenshots updated for the new UI"
-      },
       "2.1.0": {
         "en": "Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)\nNumber comparators accept negatives and decimals (`<-200`, `>26,5`) (fixes #164)\nBoolean comparison values: accept 1/0/on/off; clearer error if the value column is empty (fixes #170)\nHonour \"Do not verify\" for target off on timer timeout; URL targets (always do-not-verify) now call the off URL on every motion timeout (fixes #7)\nMotion off-timer once per zone, restart on last PIR (fixes #147)\nTime triggers at 00:00 fire before midnight re-schedule (fixes #8)\nAdmin: help markdown readable in light and dark ioBroker themes (fixes #5)\nMigrate to ESLint 9 and @iobroker/eslint-config (fixes #212)\nAdapter requires node.js >= 22.19.0 now\nAdapter requires node.js >= 22 now\nAdapter requires node.js >= 20 now.\nAdapter requires admin >= 7.7.22 now\nAdapter requires js-controller >= 6.0.11 now\nAdapter requires admin >= 7.6.17 now\nUpdated dependencies (adapter-core, release-script, testing, mocha) and repository checker fixes\n`npm run test:js` works again and unit tests run in CI via `test:unit`",
         "de": "Akzeptiere 5 Cron-Trigger wie `0 15 * * 1-5` wieder (fixes #281)\nKomparatoren akzeptieren Negative und Dezimalzahlen (`<-200`, `>26,5`) (fixes #164)\nBoolesche Vergleichswerte: 1/0/an/aus; Fehler klarer, wenn die Wertespalte leer ist (behebt #170)\n„Nicht verifizieren“ bei Timeout beachten; URL-Ziele (immer nicht verifizieren) rufen die Off-URL jetzt bei jedem Timeout ab (behebt #7)\nAbschalten pro Zone, Neustart beim letzten PIR (Fixes #147)\nAuslösezeit um 00:00 Uhr vor Mitternacht umplanen (Fixes #8)\nAdmin: Help-Markdown in hellen und dunklen ioBroker-Themes (behebt #5)\nMigrieren zu ESLint 9 und @iobroker /eslint-config (fix #212)\nAdapter benötigt jetzt node.js >= 22.19.0\nAdapter benötigt jetzt node.js >= 22\nAdapter benötigt jetzt node.js >= 20.\nAdapter benötigt jetzt admin >= 7.7.22\nAdapter benötigt jetzt JS-Controller >= 6.0.11\nAdapter benötigt jetzt admin >= 7.6.17\nAbhängigkeiten (Adapter-Core, Release-Script, Testing, Mocha) und Repository-Checker behoben\n`npm run test:js` läuft wieder und Unit-Tests in CI über",
@@ -104,6 +91,7 @@
         "it": "Miglioramento: ora, tutte le convalide della configurazione dell'adattatore vengono eseguite durante il salvataggio della configurazione dell'adattatore e tutti gli errori identificati vengono visualizzati in una finestra di dialogo. Risolve il problema # 61",
         "es": "Mejora: ahora, todas las validaciones de la configuración del adaptador tienen lugar mientras se guarda la configuración del adaptador, y todos los errores identificados se muestran en un cuadro de diálogo. Aborda el problema # 61",
         "pl": "Ulepszenie: teraz wszystkie sprawdzanie poprawności konfiguracji adaptera mają miejsce podczas zapisywania konfiguracji adaptera, a wszystkie zidentyfikowane błędy są wyświetlane w oknie dialogowym. Rozwiązuje problem nr 61",
+        "uk": "Покращення: тепер усі перевірки конфігурації адаптера виконуються під час збереження конфігурації адаптера, а всі виявлені помилки відображаються в діалоговому вікні. Вирішує проблему #61",
         "zh-cn": "增强功能：现在，所有适配器配置验证都在保存适配器配置的同时进行，并且所有已识别的错误均显示在对话框中。解决了问题61"
       }
     },
@@ -117,6 +105,7 @@
       "it": "Smart Control",
       "es": "Smart Control",
       "pl": "Smart Control",
+      "uk": "Smart Control",
       "zh-cn": "Smart Control"
     },
     "desc": {
@@ -129,6 +118,7 @@
       "it": "Controlla i dispositivi in ​​modo più intelligente: raggruppando, inclusi trigger come movimento, apertura della finestra, ecc. E imposta i dispositivi di destinazione di conseguenza",
       "es": "Controle los dispositivos de manera más inteligente: agrupando, incluidos los desencadenantes como el movimiento, la ventana de apertura, etc.",
       "pl": "Inteligentniejsze sterowanie urządzeniami: przez grupowanie, w tym wyzwalaczy, takich jak ruch, otwieranie okna itp. I odpowiednie ustawianie urządzeń docelowych",
+      "uk": "Керуйте пристроями розумніше: за допомогою групування, з урахуванням тригерів, як-от рух, відчинення вікна тощо, і відповідного налаштування цільових пристроїв",
       "zh-cn": "控制设备更智能：通过分组（包括动作，打开窗口等）进行分组，并相应地设置目标设备"
     },
     "authors": [

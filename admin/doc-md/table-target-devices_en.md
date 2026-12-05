@@ -5,6 +5,9 @@ Usually they are the same (`true`/`false`). Sometimes you need two, e.g. `….co
 
 Each row gets mirrors under `smartcontrol.x.targetDevices.xxx`. Changing those changes the real target and vice versa.
 
+*How to send a notification (Telegram, etc.)?*  
+Use a state of the messenger adapter that accepts a text as target, e.g. `telegram.0.communicate.response`. Enter the message as "Value for on" (e.g. `Window A is open during rain`) and enable "Do not verify (on)", otherwise the same text is written only once. For adapters without such a state (e.g. email), use a state under `0_userdata.0` as target and send the message with a small script (`sendTo`).
+
 Clone (two pages) appends `_1` so the name stays unique.
 
 | Column | Required | Description |

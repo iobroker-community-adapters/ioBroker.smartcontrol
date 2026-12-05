@@ -5,6 +5,9 @@ Meist sind sie gleich (`true`/`false`). Manchmal braucht man zwei verschiedene, 
 
 Pro Tabellenzeile legt der Adapter Spiegel unter `smartcontrol.x.targetDevices.xxx` an. Änderst du die, ändert sich der echte Ziel-Datenpunkt — und umgekehrt.
 
+*Wie sende ich eine Benachrichtigung (Telegram usw.)?*  
+Verwende als Ziel einen Datenpunkt des Messenger-Adapters, der einen Text entgegennimmt, z. B. `telegram.0.communicate.response`. Trage die Nachricht als „Wert für an“ ein (z. B. `Fenster A ist offen bei Regen`) und aktiviere „Prüfung deaktiv. (an)“, sonst wird derselbe Text nur einmal geschrieben. Für Adapter ohne einen solchen Datenpunkt (z. B. E-Mail) nimm einen Datenpunkt unter `0_userdata.0` als Ziel und sende die Nachricht mit einem kleinen Skript (`sendTo`).
+
 Kopieren (zwei Blätter) hängt `_1` an den Namen, damit er eindeutig bleibt.
 
 | Spalte | Pflicht | Beschreibung |

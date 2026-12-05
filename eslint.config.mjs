@@ -16,13 +16,11 @@ export default [
             'build',
             'dist',
             'admin/build',
-            'admin/words.js',
-            'admin/admin.d.ts',
             'admin/blockly.js',
             '**/adapter-config.d.ts',
-            // Issue #212: old files may be excluded. Materialize+jQuery, eslint-env; Prettier breaks the file.
-            'admin/index_m.js',
-            'admin/zero-md/',
+            // Built MF bundle; Quellen liegen in src-admin (eigenes eslint).
+            'admin/custom/',
+            'src-admin/',
         ],
     },
     {

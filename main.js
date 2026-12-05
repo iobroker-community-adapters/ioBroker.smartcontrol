@@ -308,15 +308,20 @@ class SmartControl extends utils.Adapter {
                 if ('isTargetURL' in lpRow) {
                     continue;
                 } // do not create states for TargetURLs, since we create separately anyway.
-                if (/_enum-\d{1,3}$/.test(lpRow.name)) {
+                // jsonConfig legt neue Tabellenzeilen mit name:null an — .trim() würde crashen
+                const deviceName = lpRow.name == null ? '' : String(lpRow.name);
+                if (this.x.helper.isLikeEmpty(deviceName.trim())) {
+                    continue;
+                }
+                if (/_enum-\d{1,3}$/.test(deviceName)) {
                     continue;
                 } // don't add enums
-                const lpStatePath = `${this.namespace}.targetDevices.${lpRow.name.trim()}`;
+                const lpStatePath = `${this.namespace}.targetDevices.${deviceName.trim()}`;
                 if (!this.x.helper.isStateIdValid(lpStatePath)) {
                     throw `Invalid state name portion provided in table 'Target Devices': '${lpRow.name}'`;
                 }
                 const lpCommon = {
-                    name: lpRow.name,
+                    name: deviceName,
                     type: 'boolean',
                     read: true,
                     write: true,
@@ -431,11 +436,12 @@ class SmartControl extends utils.Adapter {
                     const lpStateSubSection = lpTableName.substr(5); // 'tableTargetDevices' => 'TargetDevices'
 
                     // Get the name of the table row and convert to a valid state portion.
-                    const lpRowNameStatePortion = lpRow.name; // like: 'Motion Bathroom' or 'At 04:05 every Sunday'
-                    if (this.x.helper.isLikeEmpty(lpRow.name.trim())) {
+                    // jsonConfig: leere Zeile hat oft name:null — erst prüfen, dann trim (sonst Adapter-Crash).
+                    const lpRowNameStatePortion = lpRow.name == null ? '' : String(lpRow.name);
+                    if (this.x.helper.isLikeEmpty(lpRowNameStatePortion.trim())) {
                         continue;
                     } // We do not add rows with blank name
-                    if (lpTableName == 'tableTargetDevices' && /_enum-\d{1,3}$/.test(lpRow.name)) {
+                    if (lpTableName == 'tableTargetDevices' && /_enum-\d{1,3}$/.test(lpRowNameStatePortion)) {
                         continue;
                     } // Don't add enums
 
@@ -663,14 +669,14 @@ class SmartControl extends utils.Adapter {
             }
 
             /**********************************
-             * Verify the configuration from admin/index_m.html, once user hits the save button.
+             * Verify the configuration from jsonConfig (VerifyBar sendTo verifyConfig).
              *********************************/
             if (obj.command == 'verifyConfig') {
                 this.log.debug(
-                    `[_asyncOnMessage] command 'Verify Adapter Configuration' received from admin/index_m.html. Verifying the configuration and sending the result back to index_m.html...`,
+                    `[_asyncOnMessage] command 'Verify Adapter Configuration' received from admin. Verifying the configuration and sending the result back...`,
                 );
 
-                // Verify and send the result back to admin/index_m.html
+                // Verify and send the result back to admin (VerifyBar)
                 const configVerificationResult = await this._asyncVerifyConfig(obj.message);
                 this.sendTo(obj.from, obj.command, configVerificationResult, obj.callback);
                 // Some log
@@ -686,6 +692,19 @@ class SmartControl extends utils.Adapter {
             }
         } catch (error) {
             this.x.helper.dumpError('[_asyncOnMessage()]', error);
+            // Ohne Antwort bleibt die Admin-UI stumm (kein Text, Speichern ggf. frei)
+            if (obj && obj.callback) {
+                this.sendTo(
+                    obj.from,
+                    obj.command,
+                    {
+                        passed: false,
+                        obj: obj.message,
+                        issues: [`Verify failed: ${error}`],
+                    },
+                    obj.callback,
+                );
+            }
         }
     }
 
@@ -1383,6 +1402,17 @@ class SmartControl extends utils.Adapter {
                     }
 
                     for (let i = 0; i < lpTable.table.length; i++) {
+                        // Leere Namenszeile (jsonConfig „+“) immer beanstanden — auch wenn die Checkbox aus ist.
+                        // Sonst gilt die Prüfung als grün, Speichern geht, und der Adapter crasht später an name.trim().
+                        if (
+                            functionConfigObj.tableId !== 'tableZoneExecution' &&
+                            this.x.helper.isLikeEmpty(lpTable.table[i].name)
+                        ) {
+                            issues.push(`[Config Table '${functionConfigObj.tableName}'] Row ${i + 1}: name is empty.`);
+                            errors++;
+                            continue;
+                        }
+
                         if (!lpTable.table[i].active && !configObject.validateDeactivatedRows) {
                             continue;
                         }
@@ -1406,7 +1436,7 @@ class SmartControl extends utils.Adapter {
 
                             // +++++++ VALIDATION TYPE: a state path like "0_userdata.0.teststate" +++++++
                             if (lpFcnConfigCheckObj.type == 'statePath') {
-                                lpConfigString = lpConfigString.trim();
+                                lpConfigString = lpConfigString == null ? '' : String(lpConfigString).trim();
 
                                 if (this.x.helper.isLikeEmpty(lpConfigString) && lpFcnConfigCheckObj.optional) {
                                     // Skip if empty state and field is optional
@@ -1414,10 +1444,26 @@ class SmartControl extends utils.Adapter {
                                 }
 
                                 // Special treatment for tableTriggerDevices, User States
+                                // Gespeichert wird der Kurzname; der Adapter legt den State beim Start an.
                                 if (isUserState) {
-                                    if (!lpConfigString.startsWith(`${this.namespace}.userstates.`)) {
-                                        lpConfigString = `${this.namespace}.userstates.${lpConfigString}`;
+                                    const userPrefix = `${this.namespace}.userstates.`;
+                                    let shortName = lpConfigString;
+                                    if (lpConfigString.startsWith(userPrefix)) {
+                                        shortName = lpConfigString.slice(userPrefix.length);
                                     }
+                                    // Objekt-IDs (mit Punkten) dürfen nicht hinter userstates. gehängt werden.
+                                    if (this.x.helper.isLikeEmpty(shortName) || shortName.includes('.')) {
+                                        issues.push(
+                                            `[Config Table '${functionConfigObj.tableName}'] SC-Userstate: in State only the short name under ${userPrefix} (no object path). You set '${lpConfigString}'.`,
+                                        );
+                                        if (lpFcnConfigCheckObj.deactivateIfError) {
+                                            lpTable.table[i].active = false;
+                                            rowActiveStatus[i] = false;
+                                        }
+                                        errors++;
+                                        continue;
+                                    }
+                                    lpConfigString = `${userPrefix}${shortName}`;
                                 }
 
                                 if (!this.x.helper.isStateIdValid(lpConfigString)) {
@@ -1454,6 +1500,25 @@ class SmartControl extends utils.Adapter {
 
                                 // +++++++ VALIDATION TYPE: stateValue -- a value to be set to a certain state +++++++
                             } else if (lpFcnConfigCheckObj.type == 'stateValue') {
+                                // User-States existieren erst nach Speichern + Adapter-Start — nicht gegen ioBroker prüfen.
+                                if (isUserState) {
+                                    const parsed = this.x.helper.parseBooleanStateVal(lpConfigString);
+                                    if (parsed.ok) {
+                                        configObject[functionConfigObj.tableId][i][lpFcnConfigCheckObj.id] =
+                                            parsed.value;
+                                    } else if (this.x.helper.isLikeEmpty(lpConfigString)) {
+                                        issues.push(
+                                            `[Config Table '${functionConfigObj.tableName}'] State value is empty.`,
+                                        );
+                                        if (lpFcnConfigCheckObj.deactivateIfError) {
+                                            lpTable.table[i].active = false;
+                                            rowActiveStatus[i] = false;
+                                        }
+                                        errors++;
+                                    }
+                                    continue;
+                                }
+
                                 const lpStatePath = lpTable.table[i][lpFcnConfigCheckObj.stateValueStatePath];
                                 const lpStateVal = lpConfigString;
                                 const lpIsOptional = lpFcnConfigCheckObj.optional;
@@ -1506,7 +1571,8 @@ class SmartControl extends utils.Adapter {
 
                                 // +++++++ VALIDATION TYPE: targetURL Name +++++++
                             } else if (lpFcnConfigCheckObj.type == 'targetURLname') {
-                                const finalStateId = `${this.namespace}.targetURLs.${lpConfigString.trim()}`;
+                                const urlName = lpConfigString == null ? '' : String(lpConfigString).trim();
+                                const finalStateId = `${this.namespace}.targetURLs.${urlName}`;
 
                                 if (!this.x.helper.isStateIdValid(finalStateId)) {
                                     issues.push(
@@ -1577,13 +1643,13 @@ class SmartControl extends utils.Adapter {
                             } else if (lpFcnConfigCheckObj.type == 'name') {
                                 let lpToCheck = lpTable.table[i][lpFcnConfigCheckObj.id];
 
-                                // Trim
+                                // jsonConfig: leere Zellen sind null, kein String — .trim() würde crashen
                                 if (Array.isArray(lpToCheck)) {
-                                    for (let i = 0; i < lpToCheck.length; i++) {
-                                        lpToCheck[i] = lpToCheck[i].trim();
+                                    for (let n = 0; n < lpToCheck.length; n++) {
+                                        lpToCheck[n] = lpToCheck[n] == null ? '' : String(lpToCheck[n]).trim();
                                     }
                                 } else {
-                                    lpToCheck = lpToCheck.trim();
+                                    lpToCheck = lpToCheck == null ? '' : String(lpToCheck).trim();
                                 }
 
                                 // Handle forbidden state path chars
@@ -1676,6 +1742,11 @@ class SmartControl extends utils.Adapter {
                                         'val',
                                         'delay',
                                     ]);
+                                    // Leere Felder in jsonConfig = kein Override (wie in der alten UI gelöscht)
+                                    if (!lpOverwriteObject) {
+                                        delete configObject[functionConfigObj.tableId][i][lpFcnConfigCheckObj.id][name];
+                                        continue;
+                                    }
 
                                     // final object
                                     const finalObj = {};
@@ -1723,15 +1794,10 @@ class SmartControl extends utils.Adapter {
 
                                     // Finalize
                                     if (this.x.helper.isLikeEmpty(finalObj)) {
-                                        this.log.warn(
-                                            `Verifying Targets Overwrite - failed for '${name}' - no keys found.`,
-                                        );
-                                        errors++;
+                                        delete configObject[functionConfigObj.tableId][i][lpFcnConfigCheckObj.id][name];
                                         continue;
-                                    } else {
-                                        configObject[functionConfigObj.tableId][i][lpFcnConfigCheckObj.id][name] =
-                                            finalObj;
                                     }
+                                    configObject[functionConfigObj.tableId][i][lpFcnConfigCheckObj.id][name] = finalObj;
                                 }
                             }
                         }
@@ -1801,19 +1867,38 @@ class SmartControl extends utils.Adapter {
                 // { name:'Trigger Tables Motion/Other: State Paths',  column:'stateId',       rows:configObject.tableTriggerMotion.concat(configObject.tableTriggerDevices) },
             ];
             for (const lpCheckObj of uniqueCheckObjects) {
-                if (!this.x.helper.isLikeEmpty(lpCheckObj.rows)) {
-                    const allValues = [];
-                    for (const lpRow of lpCheckObj.rows) {
-                        if (lpRow.active) {
-                            allValues.push(lpRow[lpCheckObj.column]);
+                if (this.x.helper.isLikeEmpty(lpCheckObj.rows)) {
+                    continue;
+                }
+                const allValues = [];
+                for (const lpRow of lpCheckObj.rows) {
+                    if (!lpRow || !lpRow.active) {
+                        continue;
+                    }
+                    const raw = lpRow[lpCheckObj.column];
+                    // Leere Namen kommen schon in der Zeilenprüfung; Unique nur fuer echte Texte.
+                    if (this.x.helper.isLikeEmpty(raw)) {
+                        continue;
+                    }
+                    allValues.push(typeof raw === 'string' ? raw.trim() : raw);
+                }
+                if (!this.x.helper.isArrayUnique(allValues)) {
+                    const seen = {};
+                    const dupes = [];
+                    for (const val of allValues) {
+                        if (seen[val] && dupes.indexOf(val) === -1) {
+                            dupes.push(val);
                         }
+                        seen[val] = true;
                     }
-                    if (!this.x.helper.isArrayUnique(allValues)) {
-                        issues.push(
-                            `${lpCheckObj.name} must be unique. You cannot use same string more than once here.`,
-                        );
-                        errors++;
-                    }
+                    const extra =
+                        lpCheckObj.name.indexOf('Trigger') === 0
+                            ? ' Names are shared across motion, other and time triggers.'
+                            : '';
+                    issues.push(
+                        `${lpCheckObj.name} must be unique. Duplicate: ${dupes.map(d => `'${d}'`).join(', ')}.${extra}`,
+                    );
+                    errors++;
                 }
             }
 
@@ -1850,7 +1935,8 @@ class SmartControl extends utils.Adapter {
                 }
             }
 
-            if (this.x.helper.isLikeEmpty(statePath.trim()) || (this.x.helper.isLikeEmpty(stateVal) && isOptional)) {
+            const pathStr = statePath == null ? '' : String(statePath);
+            if (this.x.helper.isLikeEmpty(pathStr.trim()) || (this.x.helper.isLikeEmpty(stateVal) && isOptional)) {
                 // Skip if empty and if is optional.
                 // We also check if the state path is empty.
                 return { validationFailed: false, newStateVal: '' };

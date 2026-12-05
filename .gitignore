@@ -3,6 +3,10 @@
 .vscode/
 *.code-workspace
 node_modules
+src-admin/node_modules
+src-admin/build
+src-admin/.__mf__temp
+src-admin/.mf
 nbproject
 iob_npm.done
 admin/i18n/.i18n-editor-metadata

@@ -1,0 +1,1 @@
+export{t as get,n as init}from"./assets/virtual_mf-REMOTE_ENTRY_ID___mfe_internal__SmartcontrolSet__customComponents_js-46BEHqZO.js";

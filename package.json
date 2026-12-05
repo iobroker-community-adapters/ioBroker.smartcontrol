@@ -45,8 +45,6 @@
     "@tsconfig/node22": "^22.0.7",
     "@types/chai": "^5.2.3",
     "@types/chai-as-promised": "^8.0.2",
-    "@types/gulp": "^4.0.18",
-    "@types/jquery": "^4.0.1",
     "@types/mocha": "^10.0.10",
     "@types/node": "^20.19.43",
     "@types/proxyquire": "^1.3.31",
@@ -54,7 +52,6 @@
     "@types/sinon-chai": "^4.0.1",
     "chai": "^6.3.0",
     "chai-as-promised": "^8.0.2",
-    "gulp": "^5.0.1",
     "mocha": "^12.0.3",
     "proxyquire": "^2.1.3",
     "sinon": "^22.1.0",
@@ -69,17 +66,18 @@
     "LICENSE"
   ],
   "scripts": {
-    "test:js": "mocha --config test/mocharc.custom.json \"{!(node_modules|test)/**/*.test.js,*.test.js,test/**/test!(PackageFiles|Startup).js}\"",
+    "test:js": "mocha --config test/mocharc.custom.json \"{!(node_modules|src-admin|test)/**/*.test.js,*.test.js,test/**/test!(PackageFiles|Startup).js}\"",
     "test:package": "mocha test/package --exit",
     "test:unit": "npm run test:js",
     "test:integration": "mocha test/integration --exit",
     "test": "npm run test:js && npm run test:package",
     "lint": "eslint -c eslint.config.mjs .",
+    "build:admin": "npm --prefix src-admin install && npm --prefix src-admin run build && node scripts/copy-admin-custom.js",
     "release": "release-script",
     "release-patch": "release-script patch --yes --no-update-lockfile",
     "release-minor": "release-script minor --yes --no-update-lockfile",
     "release-major": "release-script major --yes --no-update-lockfile",
-    "update-packages": "ncu --upgrade && cd src && ncu --upgrade && cd .."
+    "update-packages": "ncu --upgrade && npm --prefix src-admin exec -- ncu --upgrade"
   },
   "bugs": {
     "url": "https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/issues"

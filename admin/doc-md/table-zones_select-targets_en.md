@@ -1,19 +1,11 @@
-Double click or hit F2 on a selected target device to set individual values.<br>
-<details>
-  <summary style="padding-bottom:-20px">Further explanation (click me)</summary> <!-- Header -->
-  <!-- Markdown Collapsible Section - We must have an empty line below -->
+Under **Per target** you can set an ON value and extra delay for each device **in this zone**. The fields sit under the target list — no extra dialog.
 
+- **ON value for this device only:** overrides *value for on* from **1. Target devices**. Empty = unchanged.
+- **extra delay for this device only (s):** added to the zone *delay before ON*. `0` or empty = no extra wait for this device.
 
-### Examples
- * **{** `val:Radio Chillout, delay:20` **}**
- * **{** `delay:30` **}**
- * **{** `val:true` **}**
+Examples:
 
-### Explanation
- * **val**: Overwrites *Value for 'on'* of *1. TARGET DEVICES*.
- * **delay**: Overwrites *Delay for switching target device on* of *1. TARGET DEVICES* by the number of seconds set. To deactivate, use `delay:0`. <br>*Example use case*: Switch on a power plug immediately, wait 30 seconds and then switch on the TV (e.g. because it does not react to IR commands before) and dim the light in the TV corner after 50 seconds.
+- TV: ON value `Radio Chillout`, extra delay `20` — power immediately (zone), TV 20 s later with another value.
+- Delay `30` only — same ON value as in 1. Target devices, device 30 s later.
 
-#### Please note
-This function was extended with adapter version 0.5.3, in the previous versions you could only set a new target value with e.g. **{** `Radio Chillout` **}**. This is still supported by the adapter. So if you only want to overwrite the target value you can simply enter **{** `Radio Chillout` **}** instead of **{** `val:Radio Chillout` **}**. But if you also want to set a **delay** you have to enter **{** `val:Radio Chillout, delay:20` **}**. Delay alone, i.e. **{** `delay:20` **}** works too, but then the target value will not be overwritten, of course.
-
-</details>
+The old `{val:…, delay:…}` tree editor is gone; these two fields store the same data.

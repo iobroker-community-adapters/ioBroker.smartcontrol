@@ -43,8 +43,7 @@ Additionally, you can access most of these instructions below:
 * [**Zones**](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/table-zones_en.md) - for German, [click here (Deutsch)](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/table-zones_de.md)
 * [**Execution Settings**](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/table-execution_en.md) - for German, [click here (Deutsch)](https://github.com/iobroker-community-adapters/ioBroker.smartcontrol/blob/master/admin/doc-md/table-execution_de.md)
 
-### Screenshots of adapter options (17-Sep-2020)
-Please note that these screenshots are snapshots, providing an overview of the adapter options only, and do not reflect the latest adapter options.
+### Screenshots of adapter options (jsonConfig, Dec 2026)
 
 ![SmartControl Options](admin/img/option-screenshots/tab-start.png)
 
@@ -84,6 +83,8 @@ We welcome contributions and collaboration from the community to continue enhanc
 
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Updated packages (axios, cron-parser 5, chai 6, sinon 22, gulp 5 and others)
+- (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
+- (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
 - (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
 - (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)

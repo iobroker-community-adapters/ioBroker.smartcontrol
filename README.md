@@ -92,6 +92,9 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
 - (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
 - (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
+- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
+- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
+- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)

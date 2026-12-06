@@ -112,6 +112,12 @@ type ZonesState = ConfigGenericState & {
 };
 
 /**
+ * jsonConfig kann ZonesEditor neu erzeugen, wenn tableZones geschrieben wird.
+ * Dann wäre this.state.open leer und die Zone klappt zu — deshalb liegt die Liste hier.
+ */
+const OPEN_BY_INSTANCE = new Map<string, number[]>();
+
+/**
  * Offene Zeilen mitziehen, wenn sich die Reihenfolge ändert.
  *
  * @param open
@@ -138,8 +144,18 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
         void this.onChange('tableZones', zones);
     }
 
+    private storeKey(): string {
+        const { adapterName, instance } = this.props.oContext;
+        return `${adapterName}.${instance}`;
+    }
+
     private openList(): number[] {
-        return this.state.open || [];
+        return OPEN_BY_INSTANCE.get(this.storeKey()) || this.state.open || [];
+    }
+
+    private setOpen(open: number[]): void {
+        OPEN_BY_INSTANCE.set(this.storeKey(), open);
+        this.setState({ open });
     }
 
     /**
@@ -155,7 +171,7 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
         }
         const [row] = zones.splice(from, 1);
         zones.splice(to, 0, row);
-        this.setState({ open: shiftOpen(this.openList(), from, to) });
+        this.setOpen(shiftOpen(this.openList(), from, to));
         this.setZones(zones);
     }
 
@@ -227,9 +243,7 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                             expanded={this.openList().includes(index)}
                             onChange={(_, expanded) => {
                                 const cur = this.openList();
-                                this.setState({
-                                    open: expanded ? [...cur, index] : cur.filter(i => i !== index),
-                                });
+                                this.setOpen(expanded ? [...cur, index] : cur.filter(i => i !== index));
                             }}
                             onDragOver={e => {
                                 e.preventDefault();
@@ -253,7 +267,10 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                 outlineColor: 'primary.main',
                             }}
                         >
-                            <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+                            <AccordionSummary
+                                component="div"
+                                expandIcon={<ExpandMoreIcon />}
+                            >
                                 <Box
                                     draggable
                                     aria-label={t('sc_zone_drag')}
@@ -328,9 +345,7 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                         const next = [...zones];
                                         next.splice(index + 1, 0, copy);
                                         const at = index + 1;
-                                        this.setState({
-                                            open: [...this.openList().map(i => (i >= at ? i + 1 : i)), at],
-                                        });
+                                        this.setOpen([...this.openList().map(i => (i >= at ? i + 1 : i)), at]);
                                         this.setZones(next);
                                     }}
                                 >
@@ -341,18 +356,22 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                                     aria-label={t('sc_delete_zone')}
                                     onClick={e => {
                                         e.stopPropagation();
-                                        this.setState({
-                                            open: this.openList()
+                                        this.setOpen(
+                                            this.openList()
                                                 .filter(i => i !== index)
                                                 .map(i => (i > index ? i - 1 : i)),
-                                        });
+                                        );
                                         this.setZones(zones.filter((_, i) => i !== index));
                                     }}
                                 >
                                     <DeleteIcon />
                                 </IconButton>
                             </AccordionSummary>
-                            <AccordionDetails onClick={e => e.stopPropagation()}>
+                            <AccordionDetails
+                                onClick={e => e.stopPropagation()}
+                                onMouseDown={e => e.stopPropagation()}
+                                onKeyDown={e => e.stopPropagation()}
+                            >
                                 <Stack spacing={2}>
                                     <StickyTextField
                                         label={t('sc_name')}
@@ -675,7 +694,7 @@ export default class ZonesEditor extends ConfigGeneric<ConfigGenericProps, Zones
                     startIcon={<AddIcon />}
                     onClick={() => {
                         const at = zones.length;
-                        this.setState({ open: [...this.openList(), at] });
+                        this.setOpen([...this.openList(), at]);
                         this.setZones([...zones, emptyZone()]);
                     }}
                 >

@@ -1,8 +1,8 @@
 import React from 'react';
 import { TextField } from '@mui/material';
 
-// Tippen bleibt lokal; Config erst nach Pause oder Verlassen des Feldes.
-// Warum: schreibt man bei jedem Buchstaben native, rendert jsonConfig neu und der Cursor springt.
+// Tippen bleibt lokal; Config erst beim Verlassen des Feldes.
+// Warum: schon nach 400 ms hat jsonConfig die Zone neu gebaut und das Akkordeon zugeklappt.
 export default function StickyTextField(props: {
     value: string;
     onCommit: (value: string) => void;
@@ -18,7 +18,6 @@ export default function StickyTextField(props: {
     const { value, onCommit, ...rest } = props;
     const [local, setLocal] = React.useState(value);
     const focused = React.useRef(false);
-    const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
     const localRef = React.useRef(local);
     const onCommitRef = React.useRef(onCommit);
     localRef.current = local;
@@ -32,9 +31,6 @@ export default function StickyTextField(props: {
 
     React.useEffect(
         () => () => {
-            if (timer.current) {
-                clearTimeout(timer.current);
-            }
             if (focused.current) {
                 onCommitRef.current(localRef.current);
             }
@@ -42,33 +38,23 @@ export default function StickyTextField(props: {
         [],
     );
 
-    const schedule = (next: string): void => {
-        if (timer.current) {
-            clearTimeout(timer.current);
-        }
-        timer.current = setTimeout(() => onCommitRef.current(next), 400);
-    };
-
     return (
         <TextField
             {...rest}
             value={local}
             onClick={e => e.stopPropagation()}
+            onKeyDown={e => e.stopPropagation()}
             onFocus={() => {
                 focused.current = true;
             }}
             onChange={e => {
                 const next = e.target.value;
+                localRef.current = next;
                 setLocal(next);
-                schedule(next);
             }}
             onBlur={() => {
                 focused.current = false;
-                if (timer.current) {
-                    clearTimeout(timer.current);
-                    timer.current = null;
-                }
-                onCommit(local);
+                onCommit(localRef.current);
             }}
         />
     );

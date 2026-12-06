@@ -80,7 +80,7 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.1 (2026-12-06)
 - (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
 - (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
 - (GermanBluefox) Removed the unused lib/tools.js
@@ -127,10 +127,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 ### 1.3.2 (2022-11-25)
 * (oelison) #19 problem with any web request solved
 * (oelison) #18 my contact added
-
-### 1.3.1 (2022-10-20)
-* (simatec) (oelison) dark mode fix #5
-* (oelison) log info type error #16
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

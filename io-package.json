@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.2.0",
+    "version": "2.2.1",
     "news": {
+      "2.2.1": {
+        "en": "Admin: zone sections stay open and the cursor stays in place while typing (#388)\nAdmin: custom components and the trigger ACK options are translated into all languages\nRemoved the unused lib/tools.js",
+        "de": "Admin: Zonen bleiben aufgeklappt und der Cursor bleibt beim Tippen an seiner Stelle (#388)\nAdmin: Eigene Komponenten und die Trigger-ACK-Optionen sind in alle Sprachen übersetzt\nUnbenutztes lib/tools.js entfernt",
+        "ru": "Администратор: разделы зоны остаются открытыми, а курсор остается на месте при наборе текста (#388)\nAdmin: пользовательские компоненты и опции триггера ACK переведены на все языки\nУдален неиспользуемый файл lib/tools.js",
+        "pt": "Admin: as seções da zona ficam abertas e o cursor no lugar ao digitar (#388)\nAdmin: componentes personalizados e opções ACK são traduzidos em todos os idiomas\nRemovido o lib/tools.js não usado",
+        "nl": "Admin: zonesecties blijven open en de cursor blijft op zijn plaats tijdens het typen (#388)\nAdmin: aangepaste componenten en de ACK-activeringsopties zijn in alle talen vertaald\nDe ongebruikte lib/tools.js verwijderd",
+        "fr": "Admin : les zones restent ouvertes et le curseur reste en place pendant la saisie (#388)\nAdmin : les composants personnalisés et les options ACK sont traduits dans toutes les langues\nSuppression du lib/tools.js inutilisé",
+        "it": "Admin: le sezioni delle zone restano aperte e il cursore resta al suo posto durante la digitazione (#388)\nAdmin: i componenti personalizzati e i trigger ACK sono tradotti in tutte le lingue\nRimosso il lib/tools.js inusato",
+        "es": "Admin: las secciones de zona permanecen abiertas y el cursor no se mueve al escribir (#388)\nAdmin: los componentes personalizados y las opciones de ACK se traducen a todos los idiomas\nSe eliminó el lib/tools.js sin usar",
+        "pl": "Administrator: sekcje stref pozostają otwarte, a kursor pozostaje na miejscu podczas pisania (#388)\nAdministrator: komponenty niestandardowe i opcje wyzwalacza ACK są tłumaczone na wszystkie języki\nUsunięto nieużywany lib/tools.js",
+        "uk": "Адміністратор: розділи зони залишаються відкритими, а курсор залишається на місці під час введення тексту (#388)\nАдміністратор: користувальницькі компоненти та параметри запуску ACK перекладені на всі мови\nВидалено невикористаний lib/tools.js",
+        "zh-cn": "管理员：区域部分保持打开状态，键入时光标保持原位 (#388)\n管理员：自定义组件和触发器 ACK 选项已翻译成所有语言\n移除了未使用的 lib/tools.js"
+      },
       "2.2.0": {
         "en": "Updated packages (axios, cron-parser 5 and others)\nAdmin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)\nZone target overwrite: accept legacy string values at runtime (`\"95\"` or `{ val, delay }`)\nDocument that trigger names can use dots as group folders in zones (addresses #22)\nOptional recheck of trigger and zone conditions after zone on-delay (addresses #4)\nHelp: tip how to send notifications via messenger states (fixes #6)\nAdded Ukrainian (uk) translations for io-package.json and admin (#368)\nAdmin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review\nAdmin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle\nRepository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json\nTimers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops\nAdmin translations moved to the short i18n format (admin/i18n/{lang}.json)\nAdmin: the settings use the full height of the page (measured instead of a fixed offset)",
         "de": "Pakete aktualisiert (axios, cron-parser 5 u. a.)\nAdmin: jsonConfig-Oberfläche (ersetzt Materialize `index_m`) mit Konfigurationsprüfung vor dem Speichern (#309)\nÜberschreiben von Zonenzielen: alte String-Werte werden zur Laufzeit akzeptiert (`\"95\"` oder `{ val, delay }`)\nDokumentiert: Auslösernamen können Punkte als Gruppenordner in Zonen verwenden (#22)\nOptionale erneute Prüfung von Auslöser- und Zonenbedingungen nach der Einschaltverzögerung der Zone (#4)\nHilfe: Tipp, wie man Benachrichtigungen über Messenger-States sendet (behebt #6)\nUkrainische Übersetzungen (uk) für io-package.json und Admin hinzugefügt (#368)\nAdmin: Spalte „Erneut prüfen nach Verzögerung“ als Symbol mit Tooltip; Übersetzungen und deutsche Beschriftung aus dem Review von #370\nAdmin-Oberfläche (src-admin): Pakete aktualisiert (React 19.3, MUI 9.6, json-config 10, marked 18) und neu gebaut\nRepository-Checker: Testpakete kommen jetzt aus @iobroker/testing, @iobroker/adapter-dev und .vscode/settings.json hinzugefügt\nTimer nutzen adapter.setTimeout()/clearTimeout() und werden beim Stoppen der Instanz gelöscht\nAdmin-Übersetzungen im kurzen i18n-Format (admin/i18n/{lang}.json)\nAdmin: Die Einstellungen nutzen die volle Seitenhöhe (gemessen statt fester Abstand)",
@@ -80,19 +93,6 @@
         "pl": "usunąć błędy i ostrzeżenia podczas wdrożenia\nkomentarze do stref",
         "uk": "видалення помилок і попереджень, що виникли під час розгортання\nкоментар до зон",
         "zh-cn": "在部署期间消除错误和警告\n对区域的评论"
-      },
-      "1.2.2": {
-        "en": "migration to links in iobroker-community-adapters\nupdate due to open PR of original repo\nnode testing to 12, 14, 16",
-        "de": "migration auf links in iobroker-community-adapter\naktualisierung aufgrund der offenen PR des Originalrepo\nknotentests auf 12, 14, 16",
-        "ru": "миграция по ссылкам в iobroker-community-adapters\nобновление из-за открытого PR оригинального репо\nпроверка узлов до 12, 14, 16",
-        "pt": "migração para links em iobroker-community-adapters\natualização devido ao PR aberto da repo original\ntestes de nó para 12, 14, 16",
-        "nl": "migration tolinks in iobroker-community-apters\nvertaling:\nnode testen tot 12, 14, 16",
-        "fr": "migration vers des liens dans les adaptateurs iobroker-community\nmise à jour en raison de l'ouverture de PR de la reprise originale\nessai node à 12, 14, 16",
-        "it": "migrazione ai collegamenti in iobroker-community-adapters\naggiornamento a causa di open PR di repo originale\ntest di nodo a 12, 14, 16",
-        "es": "migraciones a enlaces en iobroker-community-adapters\nactualización debido a PR abierto de reposo original\na 12, 14, 16",
-        "pl": "migracja połączy się w iobroker-kommunity-adapter\nzaktualizowana z powodu otwartej części Repo\ntesty węzłów: 12, 16",
-        "uk": "міграції посилань на iobroker-community-adapters\nоновлення через відкритий PR оригінальної репо\nтестування вузлів до 12, 14, 16",
-        "zh-cn": "移徙与奥罗布克-community-adapters之间的联系\n由于对原状进行公开审查,更新\n对12、14、16"
       }
     },
     "titleLang": {

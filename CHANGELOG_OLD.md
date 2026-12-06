@@ -1,4 +1,8 @@
 # Older changes
+## 1.3.1 (2022-10-20)
+* (simatec) (oelison) dark mode fix #5
+* (oelison) log info type error #16
+
 ## 1.3.0 (2022-10-14)
 * (oelison) remove errors and warnings ocured during deploy
 * (oelison) comment for zones added

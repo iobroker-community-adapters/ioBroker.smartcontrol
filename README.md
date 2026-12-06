@@ -80,9 +80,8 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
-### **WORK IN PROGRESS**
-- (GermanBluefox) Updated packages (axios, cron-parser 5, chai 6, sinon 22, gulp 5 and others)
+### 2.2.0 (2026-12-05)
+- (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
 - (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
 - (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
 - (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
@@ -92,6 +91,9 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
 - (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
 - (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
+- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
+- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
+- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
 
 ### 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
@@ -124,10 +126,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 ### 1.3.1 (2022-10-20)
 * (simatec) (oelison) dark mode fix #5
 * (oelison) log info type error #16
-
-### 1.3.0 (2022-10-14)
-* (oelison) remove errors and warnings ocured during deploy
-* (oelison) comment for zones added
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

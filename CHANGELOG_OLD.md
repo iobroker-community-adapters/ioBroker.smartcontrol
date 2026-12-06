@@ -1,4 +1,8 @@
 # Older changes
+## 1.3.0 (2022-10-14)
+* (oelison) remove errors and warnings ocured during deploy
+* (oelison) comment for zones added
+
 ## 1.2.2 (2022-10-11)
 * (oelison) migration to links in iobroker-community-adapters
 * (oelison) update due to open PR of original repo

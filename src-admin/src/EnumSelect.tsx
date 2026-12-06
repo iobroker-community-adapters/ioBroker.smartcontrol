@@ -6,6 +6,8 @@ import { t } from './widgetI18n';
 interface EnumState extends ConfigGenericState {
     names: string[];
     loadError: string;
+    /** Freitext lokal, solange das Feld Fokus hat — sonst Cursor ans Ende. */
+    typed?: string;
 }
 
 function labelOf(name: ioBroker.StringOrTranslated | undefined, lang: ioBroker.Languages): string {
@@ -29,7 +31,7 @@ export default class EnumSelect extends ConfigGeneric<ConfigGenericProps, EnumSt
 
     constructor(props: ConfigGenericProps) {
         super(props);
-        this.state = { ...this.state, names: [], loadError: '' };
+        this.state = { ...this.state, names: [], loadError: '', typed: undefined };
     }
 
     async componentDidMount(): Promise<void> {
@@ -91,17 +93,34 @@ export default class EnumSelect extends ConfigGeneric<ConfigGenericProps, EnumSt
             );
         }
         const value = typeof raw === 'string' ? raw : '';
+        const inputValue = this.state.typed !== undefined ? this.state.typed : value;
         return (
             <Autocomplete
                 size="small"
                 freeSolo
                 options={this.state.names}
-                inputValue={value}
-                onInputChange={(_, next) => void this.onChange(attr, next)}
+                inputValue={inputValue}
+                onInputChange={(_, next, reason) => {
+                    // reset kommt von MUI nach jedem parent-render — nicht in native schreiben
+                    if (reason === 'reset') {
+                        return;
+                    }
+                    this.setState({ typed: next });
+                    if (reason !== 'input') {
+                        void this.onChange(attr, next);
+                    }
+                }}
                 renderInput={params => (
                     <TextField
                         {...params}
                         placeholder={t('sc_enum_function')}
+                        onBlur={() => {
+                            const next = this.state.typed !== undefined ? this.state.typed : value;
+                            if (next !== value) {
+                                void this.onChange(attr, next);
+                            }
+                            this.setState({ typed: undefined });
+                        }}
                     />
                 )}
             />

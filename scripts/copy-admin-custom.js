@@ -39,21 +39,14 @@ copyFile('mf-manifest.json', 'mf-manifest.json');
 // Alte Hash-Chunks sonst bleiben liegen und blähen das tgz auf
 fs.rmSync(path.join(dest, 'assets'), { recursive: true, force: true });
 copyDir(path.join(srcBuild, 'assets'), path.join(dest, 'assets'));
-// Nur de/en aus src — keine Template-Sprachdateien
+// Alle Sprachen aus src-admin/src/i18n (vollständig übersetzt, siehe npm run translate)
 const i18nSrc = path.join(root, 'src-admin', 'src', 'i18n');
 const i18nDest = path.join(dest, 'i18n');
+fs.rmSync(i18nDest, { recursive: true, force: true });
 fs.mkdirSync(i18nDest, { recursive: true });
-for (const lang of ['de.json', 'en.json']) {
-    const from = path.join(i18nSrc, lang);
-    const to = path.join(i18nDest, lang);
-    if (fs.existsSync(from)) {
-        fs.copyFileSync(from, to);
-    }
-}
-// Alte Template-Sprachen aus früheren Builds entfernen
-for (const name of fs.readdirSync(i18nDest)) {
-    if (!['de.json', 'en.json'].includes(name)) {
-        fs.unlinkSync(path.join(i18nDest, name));
+for (const name of fs.readdirSync(i18nSrc)) {
+    if (name.endsWith('.json')) {
+        fs.copyFileSync(path.join(i18nSrc, name), path.join(i18nDest, name));
     }
 }
 console.log('copied admin custom build -> admin/custom');

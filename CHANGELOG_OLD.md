@@ -1,4 +1,8 @@
 # Older changes
+## 1.3.2 (2022-11-25)
+* (oelison) #19 problem with any web request solved
+* (oelison) #18 my contact added
+
 ## 1.3.1 (2022-10-20)
 * (simatec) (oelison) dark mode fix #5
 * (oelison) log info type error #16

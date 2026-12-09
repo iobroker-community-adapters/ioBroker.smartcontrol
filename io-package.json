@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.2.1",
+    "version": "2.2.2",
     "news": {
+      "2.2.2": {
+        "en": "Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)",
+        "de": "Admin: Zonen bleiben nach dem Ändern des Zonennamens aufgeklappt; Textfelder werden beim Verlassen des Feldes übernommen (#391)",
+        "ru": "Администратор: разделы зоны остаются открытыми после редактирования названия зоны; текстовые поля сохраняются при выходе из поля (#391)",
+        "pt": "Admin: as seções da zona ficam abertas após editar o nome da zona; os campos de texto são salvos ao sair do campo (#391)",
+        "nl": "Admin: zonesecties blijven open na het bewerken van een zonenaam; tekstvelden worden opgeslagen wanneer u het veld verlaat (#391)",
+        "fr": "Admin : les zones restent ouvertes après la modification du nom d'une zone ; les champs de texte sont enregistrés en quittant le champ (#391)",
+        "it": "Admin: le sezioni delle zone restano aperte dopo aver modificato il nome di una zona; i campi di testo vengono salvati quando si lascia il campo (#391)",
+        "es": "Admin: las secciones de zona permanecen abiertas tras editar el nombre; los campos de texto se guardan al salir del campo (#391)",
+        "pl": "Administrator: sekcje strefy pozostają otwarte po edycji nazwy strefy; pola tekstowe są zapisywane po opuszczeniu pola (#391)",
+        "uk": "Адміністратор: розділи зони залишаються відкритими після редагування назви зони; текстові поля зберігаються при виході з поля (#391)",
+        "zh-cn": "管理员：编辑区域名称后，区域部分保持展开；离开文本字段时才保存其内容 (#391)"
+      },
       "2.2.1": {
         "en": "Admin: zone sections stay open and the cursor stays in place while typing (#388)\nAdmin: custom components and the trigger ACK options are translated into all languages\nRemoved the unused lib/tools.js",
         "de": "Admin: Zonen bleiben aufgeklappt und der Cursor bleibt beim Tippen an seiner Stelle (#388)\nAdmin: Eigene Komponenten und die Trigger-ACK-Optionen sind in alle Sprachen übersetzt\nUnbenutztes lib/tools.js entfernt",
@@ -80,19 +93,6 @@
         "pl": "(oelison) mroczny tryb ułożenia #5\nbłąd logiki #16",
         "uk": "(oelison) темний режим виправити #5\nлог інформація типу помилка #16",
         "zh-cn": "(oelison) 黑暗模式\n第16条"
-      },
-      "1.3.0": {
-        "en": "remove errors and warnings ocured during deploy\ncomment for zones added",
-        "de": "entfernen von fehlern und warnungen während des einsatzes\nkommentar zu zonen hinzugefügt",
-        "ru": "удаление ошибок и предупреждений, отмененных во время развертывания\nкомментарий для зон добавлен",
-        "pt": "remover erros e avisos ocurados durante a implementação\ncomentário para zonas adicionadas",
-        "nl": "verwijder fouten en waarschuwingen tijdens de inzet\nvertaling:",
-        "fr": "supprimer les erreurs et les avertissements ocured pendant le déploiement\ncommentaire pour les zones ajoutées",
-        "it": "rimuovere gli errori e gli avvisi verificati durante l'implementazione\ncommento per le zone aggiunte",
-        "es": "eliminar errores y advertencias ocurridas durante el despliegue\ncomentario para zonas agregadas",
-        "pl": "usunąć błędy i ostrzeżenia podczas wdrożenia\nkomentarze do stref",
-        "uk": "видалення помилок і попереджень, що виникли під час розгортання\nкоментар до зон",
-        "zh-cn": "在部署期间消除错误和警告\n对区域的评论"
       }
     },
     "titleLang": {

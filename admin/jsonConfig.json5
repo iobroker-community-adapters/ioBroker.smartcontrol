@@ -97,7 +97,8 @@
                         { type: 'checkbox', attr: 'noTargetOnCheck', title: { en: 'Do not verify', de: 'Prüfung deaktiv.' }, width: '6%' },
                         { type: 'objectId', attr: 'offState', title: { en: "State to switch device off", de: 'State zum Ausschalten' }, width: '18%' },
                         { type: 'text', attr: 'offValue', title: { en: "Value for 'off'", de: "Wert für 'aus'" }, width: '8%' },
-                        { type: 'number', attr: 'onAfter', title: { en: 'Delay ON (s)', de: 'Verzögerung AN (s)' }, width: '8%' },
+                        // text, not number: empty must stay saveable
+                        { type: 'text', attr: 'onAfter', title: { en: 'Delay ON (s)', de: 'Verzögerung AN (s)' }, width: '8%' },
                         { type: 'checkbox', attr: 'noTargetOffCheck', title: { en: 'Do not verify off', de: 'Prüfung aus deaktiv.' }, width: '8%' },
                     ],
                 },
@@ -233,7 +234,8 @@
                         { type: 'text', attr: 'duration', title: { en: 'Sec', de: 'Sek' }, width: '6%' },
                         { type: 'checkbox', attr: 'notIfManual', title: { en: 'Not if already on', de: 'Nicht wenn schon an' }, width: '6%' },
                         { type: 'objectId', attr: 'briStateId', title: { en: 'Brightness (Lux)', de: 'Helligkeit (Lux)' }, width: '16%' },
-                        { type: 'number', attr: 'briThreshold', title: { en: 'Threshold', de: 'Grenze' }, width: '6%' },
+                        // text, not number: empty Lux-Grenze must stay saveable (optional)
+                        { type: 'text', attr: 'briThreshold', title: { en: 'Threshold', de: 'Grenze' }, width: '6%' },
                         {
                             type: 'custom',
                             attr: 'motionLinkedTrigger',

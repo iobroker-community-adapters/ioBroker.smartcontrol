@@ -80,6 +80,8 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
 ### 2.2.2 (2026-12-09)
 - (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
 

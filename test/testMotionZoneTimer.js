@@ -1,7 +1,13 @@
 'use strict';
 
 const assert = require('assert');
-const { getOtherMotionTriggerNames, zoneMotionOffTimerAction } = require('../lib/motion-zone-timer');
+const {
+    getMotionTriggerNamesInZone,
+    getOtherMotionTriggerNames,
+    zoneMotionOffTimerAction,
+    shouldAttachMimicPath,
+    isUnchangedTriggerValue,
+} = require('../lib/motion-zone-timer');
 
 const table = [
     { active: true, name: 'Praesenzmelder-Bad' },
@@ -33,5 +39,21 @@ assert.deepStrictEqual(getOtherMotionTriggerNames(undefined, ['Praesenzmelder-Ba
 
 assert.strictEqual(zoneMotionOffTimerAction(true), 'skip');
 assert.strictEqual(zoneMotionOffTimerAction(false), 'restart');
+
+assert.deepStrictEqual(
+    getMotionTriggerNamesInZone(table, ['Praesenzmelder-Bad', 'Bewegungsmelder-Bad'], undefined),
+    ['Praesenzmelder-Bad', 'Bewegungsmelder-Bad'],
+    'Ablauf: eigenen Melder mitpruefen'
+);
+
+assert.strictEqual(shouldAttachMimicPath(30), true);
+assert.strictEqual(shouldAttachMimicPath('180'), true);
+assert.strictEqual(shouldAttachMimicPath(0), false);
+assert.strictEqual(shouldAttachMimicPath(''), false);
+assert.strictEqual(shouldAttachMimicPath(undefined), false);
+
+assert.strictEqual(isUnchangedTriggerValue(undefined, true), false, 'erster Wert gilt als Aenderung');
+assert.strictEqual(isUnchangedTriggerValue(true, true), true, 'Sonoff-Telemetrie gleiches POWER');
+assert.strictEqual(isUnchangedTriggerValue(true, false), false);
 
 console.log('testMotionZoneTimer: ok');

@@ -1,4 +1,10 @@
 # Older changes
+## 2.0.1 (2023-09-07)
+* (oelison) warn log for not existing objects removed (fixed)
+* (inkade) updated readme
+* (bluefox) supported only node 16 or higher
+* (bluefox) updated packages
+
 ## 1.3.2 (2022-11-25)
 * (oelison) #19 problem with any web request solved
 * (oelison) #18 my contact added

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.2.2",
+    "version": "2.2.3",
     "news": {
+      "2.2.3": {
+        "en": "Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)\nAdmin: empty optional number columns (duration, threshold, delay) can be saved (#393)",
+        "de": "Verknüpfter Wandschalter am gleichen POWER-Datenpunkt wie das Ziel bricht den Bewegungs-Aus-Timer nicht mehr ab (Tasmota-Telemetrie / verknüpfte Sekunden 0) (#392)\nAdmin: leere optionale Zahlenspalten (Dauer, Schwelle, Verzögerung) können gespeichert werden (#393)",
+        "ru": "Подключенный настенный выключатель, находящийся в той же точке данных POWER, что и целевой объект, больше не отменяет таймер выключения движения (телеметрия Tasmota/связанные секунды 0) (#392)\nАдминистратор: можно сохранить пустые столбцы с дополнительными числами (продолжительность, пороговое значение, задержка) (#393)",
+        "pt": "O interruptor de parede ligado no mesmo ponto de dados POWER do alvo não cancela mais o cronômetro (telemetria Tasmota/Linked seconds 0) (#392)\nAdmin: colunas vazias (duração, limite, atraso) podem ser salvas (#393)",
+        "nl": "Een gekoppelde wandschakelaar op hetzelfde POWER-datapunt als het doel annuleert niet langer de bewegingstimer (Tasmota-telemetrie/gekoppelde seconden 0) (#392)\nAdmin: lege kolommen met optionele nummers (duur, drempelwaarde, vertraging) kunnen worden opgeslagen (#393)",
+        "fr": "L'interrupteur mural connecté au même point POWER que la cible n'annule plus le minuteur de mouvement (télémétrie Tasmota/ secondes liées 0) (#392)\nAdmin : les colonnes vides facultatives (durée, seuil, délai) peuvent être sauvegardées (#393)",
+        "it": "L'interruttore a parete collegato sullo stesso datapoint POWER del bersaglio non annulla più il timer (telemetria Tasmota/0 secondi) (#392)\nAdmin: colonne opzionali vuote (durata, soglia, ritardo) salvabili (#393)",
+        "es": "El interruptor de pared enlazado en el mismo punto de datos POWER que el objetivo ya no cancela el tiempo (telemetría de Tasmota/segundos enlazados 0) (#392)\nAdmin: se pueden guardar columnas numéricas opcionales vacías (duración, umbral, retraso) (#393)",
+        "pl": "Połączony przełącznik ścienny w tym samym punkcie danych POWER, co cel, nie anuluje wyłącznika ruchu (telemetria Tasmota/połączone sekundy 0) (#392)\nAdministrator: można zapisać puste opcjonalne kolumny liczbowe (czas trwania, próg, opóźnienie) (#393)",
+        "uk": "Зв'язаний настінний перемикач на тому ж точці даних POWER, що і ціль, більше не скасовує таймер вимкнення руху (телеметрія Tasmota/пов'язані секунди 0) (#392)\nАдміністратор: порожні необов'язкові стовпці чисел (тривалість, поріг, затримка) можуть бути збережені (#393)",
+        "zh-cn": "与目标处于同一 POWER 数据点上的链接墙壁开关不再取消动作关闭计时器（Tasmota 遥测/关联秒 0）(#392)\n管理员：可以保存空的可选数字列（持续时间、阈值、延迟）(#393)"
+      },
       "2.2.2": {
         "en": "Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)",
         "de": "Admin: Zonen bleiben nach dem Ändern des Zonennamens aufgeklappt; Textfelder werden beim Verlassen des Feldes übernommen (#391)",
@@ -80,19 +93,6 @@
         "pl": "zagadnienie 19 z wszelkimi żądaniami internetowymi\ndodało się dodać 18",
         "uk": "#19 проблеми з будь-яким веб-запитом\n#18 мій контакт додано",
         "zh-cn": "行动19 与任何网站要求解决的问题\n我的联络人"
-      },
-      "1.3.1": {
-        "en": "(oelison) dark mode fix #5\nlog info type error #16",
-        "de": "(oelison) dunkler modus fix #5\nlog info type fehler #16",
-        "ru": "(oelison) темный режим исправить #5\nтип лога ошибка #16",
-        "pt": "(oelison) correção de modo escuro #5\nlog info type error #16",
-        "nl": "duistere mode fix #5\nquality over quantity (qoq) releases vertaling:",
-        "fr": "(oelison) fixation du mode noir #5\njournal info type error #16",
-        "it": "(oelison) modalità dark fix #5\nlog info tipo errore #16",
-        "es": "(oelison) modo oscuro fijar #5\ntipo de registro error #16",
-        "pl": "(oelison) mroczny tryb ułożenia #5\nbłąd logiki #16",
-        "uk": "(oelison) темний режим виправити #5\nлог інформація типу помилка #16",
-        "zh-cn": "(oelison) 黑暗模式\n第16条"
       }
     },
     "titleLang": {

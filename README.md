@@ -81,6 +81,8 @@ We welcome contributions and collaboration from the community to continue enhanc
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
+- (crunchip77) Admin: empty optional number columns (duration, threshold, delay) can be saved (#393)
 
 ### 2.2.2 (2026-12-09)
 - (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)

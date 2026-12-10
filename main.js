@@ -16,6 +16,7 @@
 const utils = require('@iobroker/adapter-core');
 const { MIDNIGHT_RESCHEDULE_DELAY_MS } = require('./lib/midnight-reschedule');
 const { isTriggerStateMatching } = require('./lib/trigger-match');
+const { shouldAttachMimicPath, isUnchangedTriggerValue } = require('./lib/motion-zone-timer');
 
 /**
  * Main Adapter Class
@@ -74,6 +75,9 @@ class SmartControl extends utils.Adapter {
 
             // Keep triggerName and timestamp for checking for limitTriggerInterval to not switch more than x secs
             onStateChangeTriggers: {},
+
+            // Letzter verarbeiteter Trigger-Wert je State: Telemetrie mit gleichem val nicht nochmal auslösen
+            lastTriggerVal: {},
 
             // Instances of Trigger class with trigger name as key name, and the class instance as value
             triggers: {},
@@ -1262,6 +1266,36 @@ class SmartControl extends utils.Adapter {
     }
 
     /**
+     * Mimic-Aus-Timer der Zonen löschen, in denen dieser Melder vorkommt.
+     * Warum: Bewegung soll den verknüpften Schalter-Timer übernehmen (Doku Bewegungsmelder).
+     *
+     * @param {string} triggerName
+     */
+    _clearMimicTimersForTrigger(triggerName) {
+        if (!this.config.tableZones) {
+            return;
+        }
+        for (const lpZoneRow of this.config.tableZones) {
+            if (
+                !lpZoneRow ||
+                !lpZoneRow.active ||
+                !Array.isArray(lpZoneRow.triggers) ||
+                !lpZoneRow.triggers.includes(triggerName)
+            ) {
+                continue;
+            }
+            const timeLeft = this.x.helper.getTimeoutTimeLeft(this.x.timersMimicMotionTrigger[lpZoneRow.name]);
+            if (timeLeft > -1) {
+                this.log.debug(
+                    `Clearing mimic off-timer '${lpZoneRow.name}' (${(timeLeft / 1000).toFixed(0)}s left) because motion on '${triggerName}'.`,
+                );
+                this.clearTimeout(this.x.timersMimicMotionTrigger[lpZoneRow.name]);
+                this.x.timersMimicMotionTrigger[lpZoneRow.name] = null;
+            }
+        }
+    }
+
+    /**
      * Get the table option for a given option state
      *
      * @param {string} statePath  like 'smartcontrol.0.options.Zones.Hallway.active'
@@ -2237,6 +2271,13 @@ class SmartControl extends utils.Adapter {
                 return;
             }
 
+            // Gleicher Wert wie zuletzt (z. B. Sonoff POWER jede Minute): kein neuer Auslöser
+            if (isUnchangedTriggerValue(this.x.lastTriggerVal[statePath], stateObject.val)) {
+                this.log.debug(`Trigger state '${statePath}' unchanged (${stateObject.val}), ignore.`);
+                return;
+            }
+            this.x.lastTriggerVal[statePath] = stateObject.val;
+
             // Get all trigger names which contain the statePath (per asyncVerifyConfig(), names are unique)
             // @ts-expect-error No overload matches this call -> https://github.com/microsoft/TypeScript/issues/36769
             const allTriggerRows = this.config.tableTriggerMotion.concat(this.config.tableTriggerDevices);
@@ -2268,6 +2309,13 @@ class SmartControl extends utils.Adapter {
                     if (lpMotionRow.active && !this.x.helper.isLikeEmpty(lpMotionRow.motionLinkedTrigger)) {
                         for (const lpLinkedTriggerName of lpMotionRow.motionLinkedTrigger) {
                             if (lpLinkedTriggerName == lpTriggerName) {
+                                // 0 / leer: Eintrag merken, aber keinen Mimic-Pfad (sonst löscht POWER-Telemetrie den Melder-Timer)
+                                if (!shouldAttachMimicPath(lpMotionRow.motionLinkedDuration)) {
+                                    this.log.debug(
+                                        `Trigger '${lpMotionRow.name}': linked '${lpTriggerName}' without duration, skip mimic path.`,
+                                    );
+                                    continue;
+                                }
                                 // Trigger is linked to a motion trigger, so we mimic motion
                                 this.x.triggers[lpMotionRow.name].mimicMotion = true;
                                 this.x.triggers[lpMotionRow.name].mimicMotionTriggerName = lpTriggerName;
@@ -2310,6 +2358,10 @@ class SmartControl extends utils.Adapter {
                     if (trigger.mimicMotion || (trigger.triggerIsMotion && stateObject.val === true)) {
                         // Zonen-Timer löschen, nicht nur den eigenen Melder: sonst läuft der Timer des anderen BWM weiter (#147)
                         this._clearMotionOffTimersForTrigger(trigger.triggerName);
+                    }
+                    if (trigger.triggerIsMotion && !trigger.mimicMotion && stateObject.val === true) {
+                        // Bewegung da: verknüpften Schalter-Timer stoppen, Melder übernimmt
+                        this._clearMimicTimersForTrigger(trigger.triggerName);
                     }
 
                     /**

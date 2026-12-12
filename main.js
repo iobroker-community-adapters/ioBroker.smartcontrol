@@ -17,6 +17,7 @@ const utils = require('@iobroker/adapter-core');
 const { MIDNIGHT_RESCHEDULE_DELAY_MS } = require('./lib/midnight-reschedule');
 const { isTriggerStateMatching } = require('./lib/trigger-match');
 const { shouldAttachMimicPath, isUnchangedTriggerValue } = require('./lib/motion-zone-timer');
+const { buildStateUsagesAnswer } = require('./lib/state-usages');
 
 /**
  * Main Adapter Class
@@ -662,6 +663,18 @@ class SmartControl extends utils.Adapter {
      */
     async _asyncOnMessage(obj) {
         try {
+            // Admin 8.3.28: „Wo wird der Datenpunkt verwendet?“ — eigene Antwort, nicht die verifyConfig-Form
+            if (obj && obj.command === 'getStateUsages' && obj.callback) {
+                try {
+                    const answer = buildStateUsagesAnswer(this.config, obj.message, `system.adapter.${this.namespace}`);
+                    this.sendTo(obj.from, obj.command, answer, obj.callback);
+                } catch (error) {
+                    this.log.warn(`getStateUsages failed: ${error}`);
+                    this.sendTo(obj.from, obj.command, { version: 1, usages: [], error: String(error) }, obj.callback);
+                }
+                return;
+            }
+
             if (typeof obj !== 'object') {
                 throw `Verify input object: object is not defined.`;
             }

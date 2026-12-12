@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.2.3",
+    "version": "2.2.4",
     "news": {
+      "2.2.4": {
+        "en": "Admin object browser: report where configured states are used (`getStateUsages`) (#395)\nAdded to adapter authors in io-package.json (#394)",
+        "de": "Admin-Objektbrowser: Anzeige konfigurierter Zustände (`getStateUsages`) (#395)\nZu Adapter-Autoren in io-package.json hinzugefügt (#394)",
+        "ru": "Браузер объектов администратора: отчет об использовании настроенных состояний (`getStateUsages`) (#395)\nДобавлено для авторов адаптеров в io-package.json (#394)",
+        "pt": "Admin Object Browser: informe onde os estados configurados (`getStateUsages`) (#395)\nAdicionado aos adaptadores em io-package.json (#394)",
+        "nl": "Admin Object Browser: rapporteer waar de geconfigureerde statussen worden gebruikt (`GetStateUs`) (#395)\nToegevoegd aan de auteurs van de adapter in io-package.json (#394)",
+        "fr": "Navigateur d'objets Admin : rapport sur l'utilisation des états configurés (`GetStateUsages`) (#395)\nAjouté à Adapter Authors dans io-package.json (#394)",
+        "it": "Admin Object Browser: segnala gli stati configurati (`getStateUsages`) (#395)\nAggiunto agli autori in io-package.json (#394)",
+        "es": "Explorador de objetos de administración: informe de uso de estados configurados (`getStateUsages`) (#395)\nAñadido a Adapter Autors en io-package.json (#394)",
+        "pl": "Przeglądarka obiektów administratora: raport, w którym używane są skonfigurowane stany (`getStateUsages`) (#395)\nDodano do autorów adaptera w io-package.json (#394)",
+        "uk": "Адміністратор об'єктів браузера: звіт, де використовуються налаштовані стани (`getStateUsages`) (#395)\nДодано до авторів адаптера в io-package.json (#394)",
+        "zh-cn": "管理对象浏览器：报告使用配置状态的位置 (`getStateUsages`) (#395)\n已添加到 io-package.json 中的适配器作者 (#394)"
+      },
       "2.2.3": {
         "en": "Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)\nAdmin: empty optional number columns (duration, threshold, delay) can be saved (#393)",
         "de": "Verknüpfter Wandschalter am gleichen POWER-Datenpunkt wie das Ziel bricht den Bewegungs-Aus-Timer nicht mehr ab (Tasmota-Telemetrie / verknüpfte Sekunden 0) (#392)\nAdmin: leere optionale Zahlenspalten (Dauer, Schwelle, Verzögerung) können gespeichert werden (#393)",
@@ -80,19 +93,6 @@
         "pl": "ostrzegać przed nieistniejącymi obiektami (usunięte)\nuaktualniać\nwęzeł 16 lub więcej\npakiet aktualizowany",
         "uk": "попередити журнал для невикористаних предметів (фіксовано)\nоновлений зчитувач\nпідтримується тільки вершина 16 або вище\nоновлені пакети",
         "zh-cn": "现有物品(固定)的停战逻辑\n更新\n仅支助16或更高职等\n更新的一揽子方案"
-      },
-      "1.3.2": {
-        "en": "#19 problem with any web request solved\n#18 my contact added",
-        "de": "#19 problem mit jeder web-anfrage gelöst\n#18 mein kontakt hinzugefügt",
-        "ru": "#19 проблема с любым веб-запросом решена\n#18 мой контакт добавлен",
-        "pt": "#19 problema com qualquer pedido web resolvido\n#18 meu contato adicionado",
-        "nl": "19 probleem met elk web verzoek opgelost\n♪18 my contact toegevoegd",
-        "fr": "#19 problème avec toute demande web résolue\n#18 mon contact ajouté",
-        "it": "#19 problema con qualsiasi richiesta web risolto\n#18 il mio contatto aggiunto",
-        "es": "#19 problema con cualquier solicitud web resuelto\n#18 mi contacto añadido",
-        "pl": "zagadnienie 19 z wszelkimi żądaniami internetowymi\ndodało się dodać 18",
-        "uk": "#19 проблеми з будь-яким веб-запитом\n#18 мій контакт додано",
-        "zh-cn": "行动19 与任何网站要求解决的问题\n我的联络人"
       }
     },
     "titleLang": {
@@ -158,7 +158,7 @@
     "dataSource": "poll",
     "messagebox": true,
     "supportedMessages": {
-        "stateUsages": true
+      "stateUsages": true
     },
     "dependencies": [
       {

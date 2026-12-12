@@ -81,7 +81,8 @@ We welcome contributions and collaboration from the community to continue enhanc
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`)
+- (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`) (#395)
+- (crunchip77) Added to adapter authors in io-package.json (#394)
 
 ### 2.2.3 (2026-12-10)
 - (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)

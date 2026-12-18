@@ -18,6 +18,7 @@ const { MIDNIGHT_RESCHEDULE_DELAY_MS } = require('./lib/midnight-reschedule');
 const { isTriggerStateMatching } = require('./lib/trigger-match');
 const { shouldAttachMimicPath, isUnchangedTriggerValue } = require('./lib/motion-zone-timer');
 const { buildStateUsagesAnswer } = require('./lib/state-usages');
+const { getOptionStateValue } = require('./lib/option-state-value');
 
 /**
  * Main Adapter Class
@@ -472,7 +473,7 @@ class SmartControl extends utils.Adapter {
                             lpCommonObject.name =
                                 'Please note: Changing this state restarts the adapter instance for being able to apply the change.';
                             lpCommonObject.type = 'boolean';
-                            lpCommonObject.def = lpFieldEntry;
+                            lpCommonObject.def = typeof lpFieldEntry === 'boolean' ? lpFieldEntry : false;
                         }
                         if (fieldName == 'name') {
                             lpCommonObject.name = fieldName;
@@ -488,7 +489,10 @@ class SmartControl extends utils.Adapter {
                             lpCommonObject.name =
                                 'Please note: Changing this state restarts the adapter instance for being able to apply the change.';
                             lpCommonObject.type = 'number';
-                            lpCommonObject.def = parseInt(lpFieldEntry);
+                            const lpDefNumber = parseInt(lpFieldEntry, 10);
+                            if (!Number.isNaN(lpDefNumber)) {
+                                lpCommonObject.def = lpDefNumber;
+                            }
                         }
 
                         const lpStatePath = `${this.namespace}.options.${lpStateSubSection}.${lpRowNameStatePortion}.${fieldName}`; // Like: 'options.TargetDevices.Bathroom Light'
@@ -537,20 +541,12 @@ class SmartControl extends utils.Adapter {
                 // {name:'Hallway', index:2, table:'tableZones', field:'active', row:{.....} }
                 const optionObj = await this._asyncGetOptionForOptionStatePath(lpStatePath);
 
-                // Set the state
-                let val;
-                if (typeof optionObj.row[optionObj.field] == 'object') {
-                    val = JSON.stringify(optionObj.row[optionObj.field]);
-                } else {
-                    if (lpStatePath.endsWith('briThreshold')) {
-                        val = parseInt(optionObj.row[optionObj.field]);
-                    } else if (lpStatePath.endsWith('duration')) {
-                        val = parseInt(optionObj.row[optionObj.field]);
-                    } else {
-                        val = optionObj.row[optionObj.field];
-                    }
+                // Set the state. Empty briThreshold/duration -> null, empty other values are not written (#397).
+                const optionVal = getOptionStateValue(lpStatePath, optionObj.row[optionObj.field]);
+                if (optionVal.skip) {
+                    continue;
                 }
-                await this.setStateAsync(lpStatePath, { val: val, ack: true });
+                await this.setStateAsync(lpStatePath, { val: optionVal.val, ack: true });
             }
 
             /**

@@ -80,6 +80,9 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (GermanBluefox) Fixed: empty brightness threshold/duration were written as string "null" into number option states (#397)
+
 ### 2.2.4 (2026-12-12)
 - (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`) (#395)
 - (crunchip77) Added to adapter authors in io-package.json (#394)

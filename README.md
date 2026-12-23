@@ -80,7 +80,7 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.5 (2026-12-23)
 - (GermanBluefox) Fixed: empty brightness threshold/duration were written as string "null" into number option states (#397)
 - (crunchip77) Use a real email address for the adapter author entry (repository checker W4052)
 - (crunchip77) Schedule time triggers with cron-parser 5 instead of node-schedule, which still loads vulnerable cron-parser 4 (GHSA-r9w7-75q6-r884)
@@ -100,21 +100,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 - (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
 - (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
 - (GermanBluefox) Removed the unused lib/tools.js
-
-### 2.2.0 (2026-12-05)
-- (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
-- (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
-- (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
-- (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
-- (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
-- (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)
-- (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
-- (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
-- (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
-- (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
-- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
-- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
-- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

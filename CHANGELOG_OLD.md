@@ -1,4 +1,19 @@
 # Older changes
+## 2.2.0 (2026-12-05)
+- (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
+- (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)
+- (crunchip77) Zone target overwrite: accept legacy string values at runtime (`"95"` or `{ val, delay }`)
+- (crunchip77) Document that trigger names can use dots as group folders in zones (addresses #22)
+- (crunchip77) Optional recheck of trigger and zone conditions after zone on-delay (addresses #4)
+- (GermanBluefox) Help: tip how to send notifications via messenger states (fixes #6)
+- (GermanBluefox) Added Ukrainian (uk) translations for io-package.json and admin (#368)
+- (crunchip77) Admin: recheck-after-delay column as icon with tooltip; i18n and German label from #370 review
+- (GermanBluefox) Admin UI (src-admin): updated packages (React 19.3, MUI 9.6, json-config 10, marked 18) and rebuilt the bundle
+- (GermanBluefox) Repository checker: test packages now come from @iobroker/testing, added @iobroker/adapter-dev and .vscode/settings.json
+- (GermanBluefox) Timers use adapter.setTimeout()/clearTimeout(), so they are cleared when the instance stops
+- (GermanBluefox) Admin translations moved to the short i18n format (admin/i18n/{lang}.json)
+- (GermanBluefox) Admin: the settings use the full height of the page (measured instead of a fixed offset)
+
 ## 2.1.0 (2026-11-29)
 - (crunchip77) Accept valid 5-field cron triggers like `0 15 * * 1-5` again (fixes #281)
 - (crunchip77) Number comparators accept negatives and decimals (`<-200`, `>26,5`) (fixes #164)

@@ -81,12 +81,13 @@ We welcome contributions and collaboration from the community to continue enhanc
     ### **WORK IN PROGRESS**
 -->
 ### 2.2.6 (2026-12-23)
-- (crunchip77) Run adapter tests on Ubuntu and Windows only. macOS is no longer required, and missing macOS runners blocked the npm deploy of 2.2.5
-
-### 2.2.5 (2026-12-23)
 - (GermanBluefox) Fixed: empty brightness threshold/duration were written as string "null" into number option states (#397)
 - (crunchip77) Use a real email address for the adapter author entry (repository checker W4052)
 - (crunchip77) Schedule time triggers with cron-parser 5 instead of node-schedule, which still loads vulnerable cron-parser 4 (GHSA-r9w7-75q6-r884)
+- (crunchip77) Run adapter tests on Ubuntu and Windows only. macOS is no longer required, and missing macOS runners blocked the npm deploy of 2.2.5
+
+### 2.2.5 (2026-12-23)
+- Tagged on GitHub, not published to npm. The changes are included in 2.2.6.
 
 ### 2.2.4 (2026-12-12)
 - (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`) (#395)

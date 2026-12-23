@@ -83,6 +83,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 ### **WORK IN PROGRESS**
 - (GermanBluefox) Fixed: empty brightness threshold/duration were written as string "null" into number option states (#397)
 - (crunchip77) Use a real email address for the adapter author entry (repository checker W4052)
+- (crunchip77) Schedule time triggers with cron-parser 5 instead of node-schedule, which still loads vulnerable cron-parser 4 (GHSA-r9w7-75q6-r884)
 
 ### 2.2.4 (2026-12-12)
 - (crunchip77) Admin object browser: report where configured states are used (`getStateUsages`) (#395)

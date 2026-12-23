@@ -80,7 +80,7 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.6 (2026-12-23)
 - (crunchip77) Run adapter tests on Ubuntu and Windows only. macOS is no longer required, and missing macOS runners blocked the npm deploy of 2.2.5
 
 ### 2.2.5 (2026-12-23)
@@ -98,11 +98,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 
 ### 2.2.2 (2026-12-09)
 - (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
-
-### 2.2.1 (2026-12-06)
-- (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
-- (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
-- (GermanBluefox) Removed the unused lib/tools.js
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

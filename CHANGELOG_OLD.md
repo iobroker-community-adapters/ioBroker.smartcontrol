@@ -1,4 +1,9 @@
 # Older changes
+## 2.2.1 (2026-12-06)
+- (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
+- (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages
+- (GermanBluefox) Removed the unused lib/tools.js
+
 ## 2.2.0 (2026-12-05)
 - (GermanBluefox) Updated packages (axios, cron-parser 5 and others)
 - (crunchip77) Admin: jsonConfig UI (replaces Materialize `index_m`) with verifyConfig gate (addresses #309)

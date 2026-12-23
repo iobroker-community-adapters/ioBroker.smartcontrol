@@ -623,22 +623,26 @@ class SmartControl extends utils.Adapter {
              * Re-schedule all trigger times every midnight. Also, refresh astro states.
              * This is required since we are supporting astro times (suncalc)
              */
-            this.x.schedules.midnight = this.x.mSchedule.scheduleJob('0 0 * * *', () => {
-                // Nicht sofort re-schedulen: cancel() in derselben Sekunde verschluckt 00:00-Auslöser (#8).
-                if (this.x.midnightRescheduleTimer) {
-                    this.clearTimeout(this.x.midnightRescheduleTimer);
-                }
-                this.x.midnightRescheduleTimer = this.setTimeout(() => {
-                    this.x.midnightRescheduleTimer = null;
-                    this._asyncOnReady_asyncScheduleTriggerTimes();
-                    if (this.x.systemConfig.latitude && this.x.systemConfig.longitude) {
-                        this._asyncOnReady_asyncRefreshAstroStates();
+            this.x.schedules.midnight = this.x.mSchedule.scheduleJob(
+                '0 0 * * *',
+                () => {
+                    // Nicht sofort re-schedulen: cancel() in derselben Sekunde verschluckt 00:00-Auslöser (#8).
+                    if (this.x.midnightRescheduleTimer) {
+                        this.clearTimeout(this.x.midnightRescheduleTimer);
                     }
-                    this.x.helper.logExtendedInfo(
-                        `Re-scheduling time triggers for updating astro times and updating 'info.astroTimes.' states.`,
-                    );
-                }, MIDNIGHT_RESCHEDULE_DELAY_MS);
-            });
+                    this.x.midnightRescheduleTimer = this.setTimeout(() => {
+                        this.x.midnightRescheduleTimer = null;
+                        this._asyncOnReady_asyncScheduleTriggerTimes();
+                        if (this.x.systemConfig.latitude && this.x.systemConfig.longitude) {
+                            this._asyncOnReady_asyncRefreshAstroStates();
+                        }
+                        this.x.helper.logExtendedInfo(
+                            `Re-scheduling time triggers for updating astro times and updating 'info.astroTimes.' states.`,
+                        );
+                    }, MIDNIGHT_RESCHEDULE_DELAY_MS);
+                },
+                this,
+            );
 
             this.log.info(
                 `Subscribing to all target devices and trigger states. ${numTriggers} trigger schedules activated...`,
@@ -751,35 +755,39 @@ class SmartControl extends utils.Adapter {
                         this.x.schedules[lpRow.name].cancel();
                         this.x.schedules[lpRow.name] = null; // just in case.
                     }
-                    this.x.schedules[lpRow.name] = this.x.mSchedule.scheduleJob(cron, async () => {
-                        const triggerName = lpRow.name;
-                        const trigger = this.x.triggers[triggerName]; // Trigger class instance
-                        this.log.debug(
-                            `--- Trigger [${triggerName}] was triggered per schedule (time: ${trigger.triggerTime}) ---`,
-                        );
+                    this.x.schedules[lpRow.name] = this.x.mSchedule.scheduleJob(
+                        cron,
+                        async () => {
+                            const triggerName = lpRow.name;
+                            const trigger = this.x.triggers[triggerName]; // Trigger class instance
+                            this.log.debug(
+                                `--- Trigger [${triggerName}] was triggered per schedule (time: ${trigger.triggerTime}) ---`,
+                            );
 
-                        // First check if additional conditions are met or "never if"
-                        let doContinue = await trigger.asyncAreScheduleConditionsMet(
-                            'Trigger: Additional Conditions',
-                            trigger.triggerTmAdditionCond,
-                            trigger.triggerTmAddCondAll,
-                        );
-                        if (doContinue) {
-                            doContinue = await trigger.asyncAreScheduleConditionsMet(
-                                'Trigger: "Never if" Conditions',
-                                trigger.triggerTmNever,
-                                trigger.triggerTmNeverAll,
-                                true,
+                            // First check if additional conditions are met or "never if"
+                            let doContinue = await trigger.asyncAreScheduleConditionsMet(
+                                'Trigger: Additional Conditions',
+                                trigger.triggerTmAdditionCond,
+                                trigger.triggerTmAddCondAll,
                             );
-                        }
-                        if (!doContinue) {
-                            this.x.helper.logExtendedInfo(
-                                `Trigger [${triggerName}] (time: ${trigger.triggerTime}) triggered, but condition(s) not met.`,
-                            );
-                            return;
-                        }
-                        trigger.asyncSetTargetDevices();
-                    });
+                            if (doContinue) {
+                                doContinue = await trigger.asyncAreScheduleConditionsMet(
+                                    'Trigger: "Never if" Conditions',
+                                    trigger.triggerTmNever,
+                                    trigger.triggerTmNeverAll,
+                                    true,
+                                );
+                            }
+                            if (!doContinue) {
+                                this.x.helper.logExtendedInfo(
+                                    `Trigger [${triggerName}] (time: ${trigger.triggerTime}) triggered, but condition(s) not met.`,
+                                );
+                                return;
+                            }
+                            trigger.asyncSetTargetDevices();
+                        },
+                        this,
+                    );
                     counter++;
                 }
             }

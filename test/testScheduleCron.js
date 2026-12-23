@@ -3,6 +3,18 @@
 const { expect } = require('chai');
 const { scheduleJob } = require('../lib/schedule-cron');
 
+/** Minimal adapter timer API used by scheduleJob. */
+function createAdapterTimers() {
+    return {
+        setTimeout(callback, ms) {
+            return setTimeout(callback, ms);
+        },
+        clearTimeout(timer) {
+            clearTimeout(timer);
+        },
+    };
+}
+
 describe('scheduleJob', () => {
     it('uses cron-parser 5, not the cron-parser 4 copy from node-schedule', () => {
         const version = require('cron-parser/package.json').version;
@@ -11,15 +23,23 @@ describe('scheduleJob', () => {
     });
 
     it('rejects an invalid cron expression', () => {
-        expect(() => scheduleJob('not a cron', () => {})).to.throw();
+        expect(() => scheduleJob('not a cron', () => {}, createAdapterTimers())).to.throw();
+    });
+
+    it('rejects a missing adapter timer API', () => {
+        expect(() => scheduleJob('* * * * * *', () => {})).to.throw(/adapter\.setTimeout/);
     });
 
     it('runs a matching second and stops after cancel', async function () {
         this.timeout(6000);
         let runs = 0;
-        const job = scheduleJob('* * * * * *', () => {
-            runs += 1;
-        });
+        const job = scheduleJob(
+            '* * * * * *',
+            () => {
+                runs += 1;
+            },
+            createAdapterTimers(),
+        );
         await new Promise(resolve => setTimeout(resolve, 2200));
         job.cancel();
         const runsAfterCancel = runs;

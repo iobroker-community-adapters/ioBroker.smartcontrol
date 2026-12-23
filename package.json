@@ -32,7 +32,6 @@
     "@iobroker/adapter-core": "^3.4.3",
     "axios": "^1.22.0",
     "cron-parser": "^5.10.7",
-    "node-schedule": "^2.1.2",
     "suncalc2": "^1.8.1"
   },
   "devDependencies": {

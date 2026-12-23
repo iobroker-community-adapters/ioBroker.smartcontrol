@@ -50,7 +50,7 @@ class SmartControl extends utils.Adapter {
             helper: require('./lib/helper.js')(this), // Generic JavaScript and ioBroker Adapter methods - https://forum.iobroker.net/post/484620
             Trigger: require('./lib/trigger-class.js'), // Class for Triggers and Target devices handling
             mSuncalc: require('suncalc2'), // https://github.com/andiling/suncalc2
-            mSchedule: require('node-schedule'), // https://github.com/node-schedule/node-schedule
+            mSchedule: require('./lib/schedule-cron'), // cron-parser 5; node-schedule still pulls vulnerable cron-parser 4
             axios: require('axios').default,
             // {object} timers    - All timer objects.
             timersZoneOn: {}, // for option "onAfter" in Zones table
@@ -59,7 +59,7 @@ class SmartControl extends utils.Adapter {
             timersZoneDeviceOnDelay: {}, // for Zones devices, target overwrite delay
             timersMotionOff: {}, // motion off-timer once per zone (not per PIR), see #147
 
-            // {object} schedules - All schedules (node-schedule)
+            // {object} schedules - All schedules (cron jobs)
             // NOTE: different level as in 'timers', key value holds the schedule object.
             schedules: {
                 midnight: null,

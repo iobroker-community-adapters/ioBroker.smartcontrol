@@ -80,6 +80,9 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (crunchip77) Time-trigger schedules use adapter timers so they stop with the adapter in compact mode
+
 ### 2.2.6 (2026-12-23)
 - (GermanBluefox) Fixed: empty brightness threshold/duration were written as string "null" into number option states (#397)
 - (crunchip77) Use a real email address for the adapter author entry (repository checker W4052)

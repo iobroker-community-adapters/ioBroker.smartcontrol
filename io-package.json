@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "smartcontrol",
-    "version": "2.2.6",
+    "version": "2.2.7",
     "news": {
+      "2.2.7": {
+        "en": "Time-trigger schedules use adapter timers so they stop with the adapter in compact mode",
+        "de": "Zeit-Auslöser nutzen Adapter-Timer, damit sie im Compact-Modus mit dem Adapter enden",
+        "ru": "Расписания временных триггеров используют таймеры адаптера, поэтому в компактном режиме они останавливаются вместе с адаптером",
+        "pt": "Os agendamentos de disparo por horário usam temporizadores do adaptador, para que parem junto com o adaptador no modo compacto",
+        "nl": "Tijdtriggers gebruiken adapter-timers, zodat ze in compactmodus samen met de adapter stoppen",
+        "fr": "Les déclencheurs horaires utilisent les minuteurs de l'adaptateur afin qu'ils s'arrêtent avec l'adaptateur en mode compact",
+        "it": "I trigger temporali usano i timer dell'adapter, così si fermano insieme all'adapter in modalità compact",
+        "es": "Los disparadores por hora usan temporizadores del adaptador para que se detengan con el adaptador en modo compacto",
+        "pl": "Harmonogramy wyzwalaczy czasowych używają timerów adaptera, więc w trybie kompaktowym zatrzymują się razem z adapterem",
+        "uk": "Розклади часових тригерів використовують таймери адаптера, тож у компактному режимі вони зупиняються разом з адаптером",
+        "zh-cn": "时间触发计划使用适配器定时器，因此在紧凑模式下会随适配器一起停止"
+      },
       "2.2.6": {
         "en": "Fixed: empty brightness threshold/duration were written as string \"null\" into number option states (#397)\nUse a real email address for the adapter author entry (repository checker W4052)\nSchedule time triggers with cron-parser 5 instead of node-schedule, which still loads vulnerable cron-parser 4 (GHSA-r9w7-75q6-r884)\nRun adapter tests on Ubuntu and Windows only. macOS is no longer required, and missing macOS runners blocked the npm deploy of 2.2.5",
         "de": "Behoben: leere Helligkeitsgrenze oder Nachlaufzeit wurde als Text \"null\" in einen Zahlen-Datenpunkt geschrieben (#397)\nEchte E-Mail-Adresse beim Adapter-Autor statt GitHub-noreply (Repository-Checker W4052)\nZeit-Auslöser nutzen cron-parser 5. node-schedule lud noch das anfällige cron-parser 4 (GHSA-r9w7-75q6-r884)\nAdapter-Tests nur noch auf Ubuntu und Windows. macOS ist nicht mehr vorgeschrieben. Fehlende macOS-Runner haben die npm-Veröffentlichung von 2.2.5 blockiert",

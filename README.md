@@ -80,7 +80,7 @@ We welcome contributions and collaboration from the community to continue enhanc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 2.2.7 (2026-12-25)
 - (crunchip77) Time-trigger schedules use adapter timers so they stop with the adapter in compact mode
 
 ### 2.2.6 (2026-12-23)
@@ -99,9 +99,6 @@ We welcome contributions and collaboration from the community to continue enhanc
 ### 2.2.3 (2026-12-10)
 - (crunchip77) Linked wall switch on the same POWER datapoint as the target no longer cancels the motion off-timer (Tasmota telemetry / linked seconds 0) (#392)
 - (crunchip77) Admin: empty optional number columns (duration, threshold, delay) can be saved (#393)
-
-### 2.2.2 (2026-12-09)
-- (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

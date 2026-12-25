@@ -1,4 +1,7 @@
 # Older changes
+## 2.2.2 (2026-12-09)
+- (crunchip77) Admin: zone sections stay open after editing a zone name; text fields are saved when leaving the field (#391)
+
 ## 2.2.1 (2026-12-06)
 - (crunchip77) Admin: zone sections stay open and the cursor stays in place while typing (#388)
 - (GermanBluefox) Admin: custom components and the trigger ACK options are translated into all languages

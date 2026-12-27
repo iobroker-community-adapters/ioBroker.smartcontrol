@@ -549,6 +549,10 @@ class SmartControl extends utils.Adapter {
                 await this.setStateAsync(lpStatePath, { val: optionVal.val, ack: true });
             }
 
+            // Admin object check requires a channel/folder/device above every state.
+            // Only missing parents are created; state ids and values stay the same.
+            await this.x.helper.asyncEnsureParentsForExistingObjects();
+
             /**
              * Prepare Zones Status, setting per default to false (Zone is off)
              */

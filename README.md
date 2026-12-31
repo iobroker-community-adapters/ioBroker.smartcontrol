@@ -81,6 +81,7 @@ We welcome contributions and collaboration from the community to continue enhanc
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (copilot) Adapter requires node.js >= 22.22.2 now
 - (crunchip77) Create missing parent channel objects so Admin no longer reports missing folders above adapter states
 
 ### 2.2.7 (2026-12-25)

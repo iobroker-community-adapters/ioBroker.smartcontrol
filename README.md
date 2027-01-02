@@ -109,7 +109,7 @@ We welcome contributions and collaboration from the community to continue enhanc
 ## License
 MIT License
 
-Copyright (c) 2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
+Copyright (c) 2026-2027 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2023 Christian Oelschlegel <iobrokermatrix@sciphy.de>  
 Copyright (c) 2022 Oelison <iobrokersmartcontrol@sciphy.de>  
 Copyright (c) 2020 Mic-M <iob.micm@gmail.com>
